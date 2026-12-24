@@ -20,6 +20,8 @@
 .confirm-panel{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#243b5366;padding:16px}.confirm-panel[hidden]{display:none}.confirm-card{width:min(100%,410px);background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 45px #243b5333;padding:24px}.confirm-card h2{font-size:1.35rem}.confirm-card p{margin:12px 0 20px}.confirm-card .controls{justify-content:flex-end}@media(max-width:480px){.confirm-card{padding:20px}.confirm-card .controls .btn{flex:1}}@media print{.confirm-panel{display:none!important}}
 
 .celebration{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1200}.confetti-piece{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:confetti-fall var(--duration) ease-out var(--delay) both;will-change:transform,opacity}@keyframes confetti-fall{0%{transform:translate3d(0,-15vh,0) rotate(0);opacity:1}20%{opacity:1}100%{transform:translate3d(var(--drift),110vh,0) rotate(var(--spin));opacity:0}}@media(prefers-reduced-motion:reduce){.celebration{display:none}}@media print{.celebration{display:none!important}}
+
+.pronounce-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;min-height:34px;padding:3px;border:1px solid #d4ddd6;border-radius:8px;background:var(--pale);color:var(--ink);font-size:.94rem;line-height:1;transition:background .15s}.pronounce-btn:hover,.pronounce-btn.speaking{background:#d6e5da;border-color:var(--green)}.vocab-row dt{display:flex;align-items:center;gap:6px;min-width:0}.vocab-row dt>span{flex:1;min-width:0}.vocab-row dd{padding-top:5px}#pronStatus{margin:0 0 12px}@media(max-width:480px){.pronounce-btn{min-height:42px;width:42px}.vocab-row dd{padding-top:0}}@media print{.pronounce-btn,#pronStatus{display:none!important}}
 </style>
 </head>
 <body>
@@ -37,6 +39,7 @@
   </section>
 </div>
 <script>
+
 const RULES = [
   [
     "Zero conditional",
@@ -1330,8 +1333,49 @@ function home(){
  let next=phases.find(p=>p.page==='practice'?stats(practice).done<practice.length:p.page==='reading'?stats(readings).done<readings.length:p.page==='challenge'?!S.submitted:!S.plan[p.page]);
  return '<section class="hero"><div><div class="eyebrow">Week 14 · Final revision</div><h1>Ready for<br>the final?</h1><p>Refresh key language, practice in context, and find out what to study next. Work through the revision at your own pace.</p><div class="controls">'+goBtn(progress()?'Continue revision':'Start revision',next?.page||'report','light')+goBtn('My revision report','report','secondary').replace('btn secondary','btn light')+'</div></div><div class="hero-side"><div class="hero-stat"><b>100</b><span>minutes, including break</span></div><div class="hero-stat"><b>50</b><span>classroom questions</span></div><div class="hero-stat"><b>'+progress()+'/50</b><span>questions checked</span></div></div></section>'+heading('Your revision plan','40 minutes of review and practice · 15-minute break · 45 minutes of reading and final practice')+'<div class="grid">'+phases.map(p=>'<button class="phase '+(p.page==='break'?'break':'')+'" data-go="'+p.page+'"><div class="meta"><span>'+p.time+' min</span><span class="badge '+(S.plan[p.page]?'pillgreen':'')+'">'+phaseStatus(p)+'</span></div><div><h3>'+p.name+'</h3><p class="muted small">'+p.detail+'</p></div><span class="linkline">Open section →</span></button>').join('')+'</div><div class="card" style="margin-top:18px"><div class="pagehead" style="margin:0"><div><h3>Final challenge 2 <span class="badge">Optional</span></h3><p class="muted small">6 grammar + 6 vocabulary questions · 15 minutes · Separate score</p></div>'+goBtn(S.extraSubmitted?'Review challenge 2':stats(extra).answered?'Continue challenge 2':'Start challenge 2','extra','green')+'</div></div><div class="notice small">This is a revision resource, not the official final exam. Your progress stays on this browser. You can revisit any section.</div><div class="controls" style="margin-top:16px">'+btn('Print / save as PDF','print')+btn('Reset my progress','reset-all','danger')+'</div>';
 }
+// Browser-native pronunciation: no media files or external service credentials.
+const pronunciationAvailable=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
+let currentPronunciation=null, currentPronunciationButton=null;
+if(pronunciationAvailable){try{window.speechSynthesis.getVoices()}catch(e){}}
+function pronunciationText(word,meaning,topic){
+ // Affixes are best heard in actual words, rather than as isolated fragments.
+ if(topic.includes('Prefixes & Suffixes')){
+  const examples=meaning.match(/\(([^()]*)\)\s*$/);if(examples)return examples[1]
+ }
+ return word.replace(/\s*→\s*/g,', ').replace(/\s*\/\s*/g,', ').replace(/[()]/g,'')
+}
+function pronounceButton(word,meaning,topic){
+ const spoken=pronunciationText(word,meaning,topic);
+ const label='Listen to '+(topic.includes('Prefixes & Suffixes')?'examples for ':'')+word;
+ return '<button type="button" class="pronounce-btn" data-action="pronounce" data-spoken="'+esc(spoken)+'" title="'+esc(label)+'" aria-label="'+esc(label)+'" aria-pressed="false"><span aria-hidden="true">🔊</span></button>'
+}
+function pronStatus(message){const status=$('pronStatus');if(status){status.textContent=message;status.hidden=!message}}
+function stopPronunciation(){
+ const button=currentPronunciationButton;currentPronunciation=null;currentPronunciationButton=null;
+ if(button){button.classList.remove('speaking');button.setAttribute('aria-pressed','false')}
+ if(pronunciationAvailable){try{window.speechSynthesis.cancel()}catch(e){}}
+}
+function playPronunciation(button){
+ if(!pronunciationAvailable){pronStatus('Audio is not available in this browser. Try Chrome, Edge or Safari.');return}
+ if(button===currentPronunciationButton){stopPronunciation();pronStatus('');return}
+ stopPronunciation();pronStatus('');
+ try{
+  const synth=window.speechSynthesis;
+  const speech=new window.SpeechSynthesisUtterance(button.dataset.spoken);
+  const voices=synth.getVoices();
+  const usVoices=voices.filter(v=>/^en[-_]US$/i.test(v.lang));
+  const voice=usVoices.find(v=>v.localService&&v.default)||usVoices.find(v=>v.localService)||usVoices.find(v=>v.default)||usVoices[0];
+  speech.lang='en-US';if(voice)speech.voice=voice;speech.rate=.88;
+  const finish=message=>{if(currentPronunciation!==speech)return;currentPronunciation=null;currentPronunciationButton=null;button.classList.remove('speaking');button.setAttribute('aria-pressed','false');pronStatus(message)};
+  speech.onend=()=>finish('');
+  speech.onerror=e=>finish(e.error==='interrupted'||e.error==='canceled'?'':'Audio could not play. Check your device volume or try another browser.');
+  currentPronunciation=speech;currentPronunciationButton=button;
+  button.classList.add('speaking');button.setAttribute('aria-pressed','true');
+  synth.speak(speech);
+ }catch(e){stopPronunciation();pronStatus('Audio could not play. Try another browser.')}
+}
 function review(){
- return head('10 minutes','Refresh your memory','Choose a topic to review its form, meaning and examples.',btn(S.plan.review?'Reviewed ✓':'Mark review complete','complete-review','green'))+'<div class="controls" style="margin-bottom:13px">'+btn('Expand all','expand')+btn('Collapse all','collapse')+'</div><div class="rules">'+RULES.map(([name,use,points,examples])=>'<details class="rule"><summary>'+esc(name)+'<span>'+esc(use)+'</span></summary><div class="inner"><ul class="rule-points">'+points.map(([t,v])=>'<li><b>'+esc(t)+':</b> '+esc(v)+'</li>').join('')+'</ul><div class="rule-examples"><b class="small">'+(examples.length===1?'Example':'Examples')+'</b>'+examples.map(ex=>'<p>'+esc(ex)+'</p>').join('')+'</div></div></details>').join('')+'</div>'+heading('Vocabulary reminders','Open a week and connect each word to a familiar word or a simple meaning.')+'<div class="skillgrid">'+VOCAB.map(([t,words])=>'<details class="rule vocab-card"><summary>'+esc(t)+'</summary><div class="inner"><dl class="vocab-list">'+words.map(([w,m])=>'<div class="vocab-row"><dt>'+esc(w)+'</dt><dd>'+esc(m)+'</dd></div>').join('')+'</dl></div></details>').join('')+'</div>'+heading('Reading strategies','Use these before reading:')+'<div class="skillgrid">'+SKILLS.map(([t,tip])=>'<div class="card"><h3>'+esc(t)+'</h3><p>'+esc(tip)+'</p></div>').join('')+'</div><div class="notice"><b>Remember: result or activity?</b> <ul class="rule-points compact"><li><b>Present perfect:</b> “I have written three reports.” (the number completed)</li><li><b>Present perfect continuous:</b> “I have been writing reports all morning.” (the activity)</li><li>Some verbs, such as <em>know</em>, normally use the present perfect simple.</li></ul></div><div class="controls" style="margin-top:18px">'+goBtn('Continue to practice','practice','green')+'</div>';
+ return head('10 minutes','Refresh your memory','Choose a topic to review its form, meaning and examples.',btn(S.plan.review?'Reviewed ✓':'Mark review complete','complete-review','green'))+'<div class="controls" style="margin-bottom:13px">'+btn('Expand all','expand')+btn('Collapse all','collapse')+'</div><div class="rules">'+RULES.map(([name,use,points,examples])=>'<details class="rule"><summary>'+esc(name)+'<span>'+esc(use)+'</span></summary><div class="inner"><ul class="rule-points">'+points.map(([t,v])=>'<li><b>'+esc(t)+':</b> '+esc(v)+'</li>').join('')+'</ul><div class="rule-examples"><b class="small">'+(examples.length===1?'Example':'Examples')+'</b>'+examples.map(ex=>'<p>'+esc(ex)+'</p>').join('')+'</div></div></details>').join('')+'</div>'+heading('Vocabulary reminders','Open a week, connect each word to a familiar meaning, and tap 🔊 to hear it (US English).')+'<p id="pronStatus" class="notice small" role="status" hidden></p><div class="skillgrid">'+VOCAB.map(([t,words])=>'<details class="rule vocab-card"><summary>'+esc(t)+'</summary><div class="inner"><dl class="vocab-list">'+words.map(([w,m])=>'<div class="vocab-row"><dt><span>'+esc(w)+'</span>'+pronounceButton(w,m,t)+'</dt><dd>'+esc(m)+'</dd></div>').join('')+'</dl></div></details>').join('')+'</div>'+heading('Reading strategies','Use these before reading:')+'<div class="skillgrid">'+SKILLS.map(([t,tip])=>'<div class="card"><h3>'+esc(t)+'</h3><p>'+esc(tip)+'</p></div>').join('')+'</div><div class="notice"><b>Remember: result or activity?</b> <ul class="rule-points compact"><li><b>Present perfect:</b> “I have written three reports.” (the number completed)</li><li><b>Present perfect continuous:</b> “I have been writing reports all morning.” (the activity)</li><li>Some verbs, such as <em>know</em>, normally use the present perfect simple.</li></ul></div><div class="controls" style="margin-top:18px">'+goBtn('Continue to practice','practice','green')+'</div>';
 }
 function discuss(){return head('5 minutes','Check & discuss','Work with a partner sitting near you. Open one question that you found difficult.')+'<div class="card"><h3>Explain your choice</h3><div class="checklist"><p>1. Which grammar question was difficult? Explain the rule in your own words.</p><p>2. Choose a vocabulary item. Use it in a new sentence.</p><p>3. Compare a general result, a likely future result and an imagined situation. Give an example of each.</p><p>4. Choose one improvement for your university. Make a claim and give a convincing justification (a reason that supports your claim).</p></div></div><div class="controls" style="margin-top:18px">'+goBtn('Back to practice','practice')+btn('Complete discussion','complete-discuss','green')+goBtn('Take a break','break','secondary')+'</div>'}
 function getList(){return page==='practice'?practice:page==='reading'?readings:page==='challenge'?challenge:page==='extra'?extra:retryList}
@@ -1390,7 +1434,7 @@ function render(scroll=false){
  if(scroll){window.scrollTo({top:0,behavior:'instant'});$('main').focus({preventScroll:true})}
  save();
 }
-function go(p){if(!['home','review','practice','reading','challenge','extra','report','discuss','break','teacher','retry'].includes(p))return;page=p;hint=false;passageOpen=true;render(true)}
+function go(p){if(!['home','review','practice','reading','challenge','extra','report','discuss','break','teacher','retry'].includes(p))return;if(page==='review'&&p!=='review')stopPronunciation();page=p;hint=false;passageOpen=true;render(true)}
 function setPos(i){const old=getList()[getPos()],next=getList()[i];if(next?.textIndex!==old?.textIndex)passageOpen=true;else if(next?.textIndex!==null&&window.innerWidth<=830)passageOpen=false;if(page==='retry')retryPos=i;else S.positions[page]=i;hint=false;render(true)}
 function markComplete(p){S.plan[p]=true;save()}
 function submitChallenge(){
@@ -1413,6 +1457,7 @@ setInterval(timerUpdate,250);
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;if(b.dataset.go){go(b.dataset.go);return}if(b.dataset.jump!==undefined){setPos(Number(b.dataset.jump));return}
  const a=b.dataset.action;
+ if(a==='pronounce'){playPronunciation(b);return}
  if(a==='confirm-no'||a==='confirm-yes'){closeConfirm(a==='confirm-yes');return}
  if(a==='print'){makePrint();window.print();return}
  if(a==='expand'||a==='collapse'){document.querySelectorAll('.rule').forEach(d=>d.open=a==='expand');return}
