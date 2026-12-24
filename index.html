@@ -1,0 +1,1455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#243B53">
+<title>ENG 211 · Final Revision</title>
+<style>
+:root{--bg:#f5f2eb;--paper:#fffdf9;--ink:#243b53;--muted:#647684;--green:#527d68;--gold:#b48b36;--red:#a04e39;--line:#e1ded5;--pale:#e8efe9;--shadow:0 12px 40px #243b5308}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.56 system-ui,-apple-system,"Segoe UI",sans-serif}button,a,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}a{color:var(--ink)}h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.035em;line-height:1.12}h1{font-size:clamp(2.15rem,5vw,4.15rem)}h2{font-size:clamp(1.5rem,3vw,2.2rem)}h3{font-size:1.05rem;line-height:1.3}small,.muted{color:var(--muted)}.small{font-size:.88rem}.eyebrow{font-size:.79rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em}.shell{max-width:1230px;margin:auto;padding:0 32px}.top{background:var(--paper);border-bottom:1px solid var(--line)}.top .shell{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px}.brand{display:flex;align-items:center;gap:12px;font-weight:700;line-height:1.24}.brand-mark{background:var(--ink);color:white;border-radius:9px;padding:9px 12px;letter-spacing:.01em}.brand small{display:block;font-weight:500;font-size:.74rem;margin-top:4px}.topactions,.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:9px;padding:11px 17px;font-weight:650;line-height:1.25;text-decoration:none;min-height:44px;background:var(--ink);color:white}.btn:hover:not(:disabled){filter:brightness(1.1)}.btn.secondary{background:transparent;border-color:#b9c0bf;color:var(--ink)}.btn.light{color:var(--ink);background:#fffdf9}.btn.green{background:var(--green)}.btn.text{background:none;color:var(--ink);padding:8px;border-color:transparent}.btn.danger{color:var(--red);background:none;border-color:#ddc6bb}
+.progressbar{height:5px;background:#dbded7}.progressbar i{display:block;background:var(--green);height:100%;transition:width .2s;width:0}.nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:thin;white-space:nowrap}.nav button{background:transparent;color:var(--ink);border:1px solid transparent;border-radius:8px;padding:9px 14px;font-weight:600;font-size:.9rem}.nav button.active{background:var(--ink);color:white}.nav button:hover:not(.active){background:#e9e5dc}.navwrap{border-bottom:1px solid var(--line)}main{padding:30px 0 48px;min-height:70vh}.hero{background:var(--ink);color:white;border-radius:19px;padding:clamp(25px,5vw,56px);display:grid;grid-template-columns:1.4fr .65fr;align-items:center;gap:30px;position:relative;overflow:hidden}.hero h1{margin:12px 0 16px}.hero .eyebrow{color:#c7d6d0}.hero p{max-width:47ch;color:#e2e8eb}.hero .controls{margin-top:24px}.hero-side{padding:20px 0 20px 28px;border-left:1px solid #ffffff2a;display:grid;gap:18px}.hero-stat{display:flex;align-items:baseline;gap:12px}.hero-stat b{font-size:clamp(1.75rem,3vw,2.5rem);letter-spacing:-.06em}.hero-stat span{color:#dce5e4}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:30px 0 17px}.sectionhead p{margin-top:5px}.card{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;padding:22px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.phase{display:flex;flex-direction:column;gap:11px;text-align:left;color:var(--ink);justify-content:space-between;min-height:154px;padding:19px;background:var(--paper);border:1px solid var(--line);border-radius:12px;transition:transform .16s,border-color .16s}.phase:hover{transform:translateY(-2px);border-color:var(--green)}.phase .meta{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.83rem;color:var(--muted)}.phase h3{font-size:1.15rem}.phase .linkline{font-size:.85rem;font-weight:700;color:var(--green)}.phase.break{background:#eee8dc}.phase .badge{white-space:nowrap}.badge{color:var(--ink);font-size:.76rem;font-weight:700;background:#eae8e0;border-radius:99px;padding:4px 9px;display:inline-block}.pillgreen{background:var(--pale);color:#355640}.notice{border-left:4px solid var(--gold);background:#f3ecda;padding:13px 16px;border-radius:7px;margin-top:16px}
+.pagehead{display:flex;justify-content:space-between;gap:20px;align-items:start;margin:0 0 20px}.pagehead p{margin-top:8px;max-width:65ch}.pagehead .eyebrow{margin-bottom:6px;color:var(--green)}.rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rule{background:var(--paper);border:1px solid var(--line);padding:0;border-radius:12px;overflow:hidden}.rule summary{padding:16px 18px;cursor:pointer;font-weight:700}.rule summary span{display:block;color:var(--muted);font-size:.84rem;font-weight:500;margin:5px 0 0 18px}.rule .inner{border-top:1px solid var(--line);padding:17px 19px}.formula{background:var(--pale);padding:11px;border-radius:8px;font-weight:650;display:block;margin-bottom:12px}.skillgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.skillgrid .card{box-shadow:none}.skillgrid p{margin-top:7px}
+.quizlayout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:18px;align-items:start}.quizlayout.reading{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.reading .side{grid-column:1/-1;grid-row:2}.qcard{padding:clamp(17px,3vw,30px);min-width:0}.qmeta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.qmeta .badge{max-width:75%;overflow-wrap:anywhere}.qtitle{font-size:clamp(1.14rem,2.1vw,1.55rem);font-weight:680;line-height:1.4;margin-bottom:19px;white-space:pre-wrap}.options{display:grid;gap:10px}.option{display:flex;align-items:center;gap:12px;border:1px solid #d5d9d6;background:#fff;border-radius:10px;padding:13px 14px;cursor:pointer;min-height:54px;transition:background .12s,border-color .12s;line-height:1.4}.option:hover{border-color:var(--green)}.option.selected{border-color:var(--ink);background:#ecf1f4}.option.correct{border-color:#5c876b;background:#e7f1e8}.option.wrong{border-color:#bd7762;background:#f7eae4}.option input{margin:0;accent-color:var(--ink);width:18px;height:18px;flex:none}.option .letter{color:var(--muted);font-size:.83rem;font-weight:750;min-width:15px}.feedback{margin-top:18px;padding:15px;border-radius:9px;background:#e8efe9;border-left:4px solid var(--green);line-height:1.48}.feedback.wrong{background:#f9ede7;border-left-color:var(--red)}.feedback p{margin-top:5px}.hintbox{margin-top:14px;padding:12px 14px;background:#f3ecda;border-radius:8px;color:#534922}.qcontrols{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;margin-top:23px}.side{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;position:sticky;top:10px}.side h3{margin-bottom:9px}.side p{margin-bottom:9px;font-size:.86rem}.dots{display:flex;flex-wrap:wrap;gap:7px}.dot{min-height:34px;min-width:34px;border-radius:6px;background:#fff;border:1px solid #cdd3d0;color:var(--ink);font-size:.82rem;font-weight:650}.dot.current{outline:2px solid var(--gold);outline-offset:1px}.dot.done{background:#e8efe9;border-color:#92a99b;color:#355640}.dot.wrong{background:#f7eae4;border-color:#d19b89;color:#8a412d}.dot.pending{background:#e6edf1;border-color:#a9bac6}.passage{padding:22px;max-height:76vh;overflow:auto;position:sticky;top:12px}.passage h2{font-size:1.55rem;margin:7px 0 17px}.passage p{margin-bottom:13px;line-height:1.63;font-size:1rem}.passage p:last-child{margin:0}.passage summary{font-weight:700;cursor:pointer;margin-bottom:12px}.passage summary span{font-size:.85rem;color:var(--muted);font-weight:500}
+.timer{font-variant-numeric:tabular-nums;font-size:clamp(2.7rem,7vw,5rem);font-weight:720;letter-spacing:-.065em;line-height:1.1}.timerbox{display:grid;gap:12px;justify-items:center;text-align:center;max-width:550px;margin:20px auto}.teachergrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.teacherstep{padding:15px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:start}.teacherstep:last-child{border:0}.teacherstep .badge{min-width:59px;text-align:center}.teacherstep h3{margin-bottom:4px}.teacherstep button{margin-top:10px}.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.bigscore{font-size:3.4rem;line-height:1.15;font-weight:750;letter-spacing:-.07em}.barrow{display:grid;gap:6px;margin:14px 0}.barrow>div:first-child{display:flex;justify-content:space-between;gap:8px}.bar{height:7px;background:#e1e4df;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:9px}.checklist{display:grid;gap:10px;margin-top:15px}.checklist label{display:flex;gap:10px;align-items:start}.checklist input{width:18px;height:18px;accent-color:var(--green);margin-top:4px}.status{min-height:1.2em;font-size:.84rem;color:var(--muted);margin-top:15px}.footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.85rem}.footer .shell{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.projection .qtitle{font-size:clamp(1.5rem,4vw,2.5rem)}.projection .option{font-size:clamp(1.2rem,2.3vw,1.7rem)}.projection .rule .inner{font-size:1.25rem}.projection .skillgrid p{font-size:1.2rem}.projection .passage p{font-size:1.2rem}.projection .shell{max-width:1500px}#printSheet{display:none}
+@media(max-width:830px){.shell{padding:0 18px}.hero{grid-template-columns:1fr}.hero-side{display:flex;justify-content:space-between;gap:14px;border-left:0;border-top:1px solid #ffffff2a;padding:18px 0 0;flex-wrap:wrap}.hero-stat{display:block}.hero-stat span{display:block;font-size:.85rem}.grid{grid-template-columns:repeat(2,1fr)}.quizlayout,.quizlayout.reading{grid-template-columns:1fr}.reading .side{grid-column:auto;grid-row:auto}.side,.passage{position:static;max-height:none}.quizlayout .side{grid-row:auto}.passage{padding:17px}.topactions .btn{padding:9px 11px;font-size:.8rem}.topactions .print{display:none}.teachergrid,.report-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.shell{padding:0 13px}.top .shell{min-height:63px;gap:7px}.brand{gap:8px}.brand>div:last-child{font-size:.88rem}.brand small{display:none}.brand-mark{padding:8px 9px}.topactions{gap:5px}.topactions .btn{font-size:.75rem}.hero{padding:25px 20px;border-radius:13px}.hero h1{font-size:2.3rem}.hero .controls .btn{width:100%}.hero-stat b{font-size:1.65rem}.hero-stat span{font-size:.75rem}.grid,.rules,.skillgrid{grid-template-columns:1fr}.phase{min-height:116px}.pagehead{flex-direction:column}.card{padding:17px}.qcontrols{gap:7px}.qcontrols .btn{padding:10px 12px;font-size:.88rem}.option{padding:13px 10px}.nav button{padding:8px 11px}main{padding-top:20px}}
+@media print{body{background:white;color:#000;font:11pt/1.4 Arial,sans-serif}#app{display:none!important}#printSheet{display:block!important}#printSheet h1{font-size:22pt}#printSheet h2{font-size:16pt;margin:18pt 0 7pt}#printSheet h3{margin:12pt 0 6pt}#printSheet p{margin:0 0 6pt}#printSheet .print-q{break-inside:avoid;margin:8pt 0}#printSheet .print-opts{display:grid;grid-template-columns:1fr 1fr;gap:2pt 12pt;margin-left:13pt}#printSheet .print-text{break-inside:avoid;border:1px solid #999;padding:10pt;margin:10pt 0}#printSheet .print-text p{margin-bottom:7pt}@page{margin:14mm}}
+
+.rules,.skillgrid{align-items:start}.rule-points{list-style:disc;padding-left:1.25em;display:grid;gap:8px;margin:0 0 14px}.rule-points li{padding-left:2px;line-height:1.5}.rule-points.compact{margin-top:9px;margin-bottom:0}.rule-examples{background:var(--pale);padding:12px 14px;border-radius:8px}.rule-examples p{margin-top:6px;line-height:1.5}.vocab-list{margin:12px 0 0}.vocab-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--line);align-items:start}.vocab-row:last-child{border-bottom:none;padding-bottom:0}.vocab-row dt{font-weight:700;overflow-wrap:break-word}.vocab-row dd{margin:0;color:var(--muted);line-height:1.5;overflow-wrap:break-word}@media(max-width:480px){.vocab-row{grid-template-columns:1fr;gap:2px;padding:9px 0}.vocab-row dd{font-size:.94rem}}
+
+.confirm-panel{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#243b5366;padding:16px}.confirm-panel[hidden]{display:none}.confirm-card{width:min(100%,410px);background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 45px #243b5333;padding:24px}.confirm-card h2{font-size:1.35rem}.confirm-card p{margin:12px 0 20px}.confirm-card .controls{justify-content:flex-end}@media(max-width:480px){.confirm-card{padding:20px}.confirm-card .controls .btn{flex:1}}@media print{.confirm-panel{display:none!important}}
+
+.celebration{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1200}.confetti-piece{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:confetti-fall var(--duration) ease-out var(--delay) both;will-change:transform,opacity}@keyframes confetti-fall{0%{transform:translate3d(0,-15vh,0) rotate(0);opacity:1}20%{opacity:1}100%{transform:translate3d(var(--drift),110vh,0) rotate(var(--spin));opacity:0}}@media(prefers-reduced-motion:reduce){.celebration{display:none}}@media print{.celebration{display:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="top"><div class="shell"><div class="brand"><div class="brand-mark">ENG 211</div><div>Academic English III<small>Week 14 · CEFR B1</small></div></div><div class="topactions"><button class="btn secondary print" data-action="print">Print worksheet</button><button class="btn secondary" id="teacherBtn" data-go="teacher">Teacher view</button></div></div><div class="progressbar" role="progressbar" aria-label="Questions checked" aria-valuemin="0" aria-valuemax="50"><i id="globalBar"></i></div></header>
+<div class="navwrap"><div class="shell"><nav class="nav" aria-label="Revision sections" id="nav"></nav></div></div>
+<main class="shell" id="main" tabindex="-1"></main>
+<footer class="footer"><div class="shell"><span>ENG 211 · Week 14 · Final revision practice</span><span>Practice only · No login · Progress on this device</span></div></footer>
+</div><div id="printSheet"></div>
+<div class="confirm-panel" id="confirmPanel" hidden>
+  <section class="confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmMessage"></p>
+    <div class="controls"><button type="button" class="btn secondary" id="confirmCancel" data-action="confirm-no">Cancel</button><button type="button" class="btn green" id="confirmAccept" data-action="confirm-yes">Confirm</button></div>
+  </section>
+</div>
+<script>
+const RULES = [
+  [
+    "Zero conditional",
+    "Facts and general results",
+    [
+      [
+        "Form",
+        "If + present simple, present simple."
+      ],
+      [
+        "Meaning",
+        "Something generally happens when the condition is true."
+      ]
+    ],
+    [
+      "If animals feel threatened, they try to protect themselves."
+    ]
+  ],
+  [
+    "First conditional",
+    "A real future possibility",
+    [
+      [
+        "Form",
+        "If + present simple, will + base verb."
+      ],
+      [
+        "Meaning",
+        "The condition is possible in the future."
+      ]
+    ],
+    [
+      "If we improve the bus service, more students will use it."
+    ]
+  ],
+  [
+    "Second conditional",
+    "An imagined situation now or in the future",
+    [
+      [
+        "Form",
+        "If + past simple, would + base verb."
+      ],
+      [
+        "Meaning",
+        "Imagine a situation that is not real now or is unlikely."
+      ]
+    ],
+    [
+      "If I had more time, I would learn another language."
+    ]
+  ],
+  [
+    "Will",
+    "A prediction or instant decision",
+    [
+      [
+        "Form",
+        "will + base verb"
+      ],
+      [
+        "Prediction",
+        "What you think will happen."
+      ],
+      [
+        "Instant decision",
+        "A decision you make now."
+      ],
+      [
+        "Remember",
+        "No to after will."
+      ]
+    ],
+    [
+      "I think electric buses will become more common.",
+      "I'll help you."
+    ]
+  ],
+  [
+    "Present & past passive",
+    "Focus on the receiver of an action",
+    [
+      [
+        "Present",
+        "am / is / are + past participle (V3)"
+      ],
+      [
+        "Past",
+        "was / were + past participle (V3)"
+      ],
+      [
+        "Meaning",
+        "Focus on the action or the person/thing receiving it."
+      ]
+    ],
+    [
+      "The devices are made in Ankara.",
+      "The bridge was built in 2018."
+    ]
+  ],
+  [
+    "Modal passive",
+    "A rule, suggestion or possibility",
+    [
+      [
+        "Form",
+        "can / should / must + be + past participle (V3)"
+      ],
+      [
+        "Can",
+        "Possibility"
+      ],
+      [
+        "Should",
+        "Suggestion"
+      ],
+      [
+        "Must",
+        "Necessity or a rule"
+      ]
+    ],
+    [
+      "The parts can be reused.",
+      "Safety instructions must be followed."
+    ]
+  ],
+  [
+    "Past simple & continuous",
+    "An activity in progress and an event in the past",
+    [
+      [
+        "Past continuous",
+        "was / were + verb-ing — an activity in progress."
+      ],
+      [
+        "Past simple",
+        "V2 — a completed past action."
+      ],
+      [
+        "When / while",
+        "Connect the activity and another past event."
+      ]
+    ],
+    [
+      "We were testing the device when the alarm rang."
+    ]
+  ],
+  [
+    "Reported speech",
+    "Report what a person said",
+    [
+      [
+        "Said",
+        "said (that) + sentence"
+      ],
+      [
+        "Told",
+        "told + person + (that) + sentence"
+      ],
+      [
+        "Tense changes",
+        "The tense often moves one step back (e.g. is → was)."
+      ]
+    ],
+    [
+      "She said that she liked the design.",
+      "She told me that it was useful."
+    ]
+  ],
+  [
+    "Present perfect",
+    "Life experiences or a result connected to now",
+    [
+      [
+        "Form",
+        "have / has + past participle (V3)"
+      ],
+      [
+        "Ever",
+        "At any time in your life? (questions)"
+      ],
+      [
+        "Never",
+        "Not at any time in your life."
+      ],
+      [
+        "Just",
+        "A very recent action."
+      ],
+      [
+        "Already",
+        "Something happened before now, often earlier than expected."
+      ],
+      [
+        "Still",
+        "Something has not happened up to now, although we expected it."
+      ],
+      [
+        "Yet",
+        "Up to now (questions and negatives)."
+      ],
+      [
+        "So far",
+        "Until now."
+      ],
+      [
+        "Past simple",
+        "Use it when you say when a finished past action happened."
+      ]
+    ],
+    [
+      "Have you ever missed a flight?",
+      "I've never missed a flight.",
+      "They have just arrived.",
+      "I've already submitted the application.",
+      "We still haven't tested it.",
+      "Have you finished yet?",
+      "They have built three prototypes so far."
+    ]
+  ],
+  [
+    "Present perfect & past simple",
+    "Move from experience to details",
+    [
+      [
+        "Present perfect",
+        "Experience: the exact past time is not stated."
+      ],
+      [
+        "Past simple",
+        "Details: a specific, finished past time."
+      ]
+    ],
+    [
+      "Have you ever tried sushi? — Yes, I have.",
+      "When did you try it? — Last summer."
+    ]
+  ],
+  [
+    "Present perfect continuous",
+    "An activity continuing to now or explaining a present result",
+    [
+      [
+        "Form",
+        "have / has + been + verb-ing"
+      ],
+      [
+        "Since",
+        "A starting point (since Monday)."
+      ],
+      [
+        "For",
+        "A period of time (for two months)."
+      ],
+      [
+        "Meaning",
+        "Focus on the activity or how long it has continued. It may also explain a present result."
+      ]
+    ],
+    [
+      "They've been developing the app for two months.",
+      "I'm tired because I've been working all day."
+    ]
+  ],
+  [
+    "Sensory adjectives",
+    "Describe how something looks, sounds, smells, tastes or feels",
+    [
+      [
+        "Form",
+        "look / sound / smell / taste / feel + adjective"
+      ],
+      [
+        "Remember",
+        "Use an adjective to describe the thing, not an adverb."
+      ]
+    ],
+    [
+      "The soup tastes delicious.",
+      "The seat feels comfortable."
+    ]
+  ],
+  [
+    "Hard vs. hardly",
+    "Two words with different meanings",
+    [
+      [
+        "Hard",
+        "With a lot of effort."
+      ],
+      [
+        "Hardly",
+        "Almost not."
+      ]
+    ],
+    [
+      "She works hard.",
+      "She hardly has any free time."
+    ]
+  ],
+  [
+    "Word formation",
+    "Build the right kind of word",
+    [
+      [
+        "Prefix",
+        "Added to the beginning; can change meaning (unhappy)."
+      ],
+      [
+        "Suffix",
+        "Added to the end; can change word class (useful → usefulness)."
+      ],
+      [
+        "Word class",
+        "Decide whether you need a noun, a verb, an adjective or an adverb."
+      ]
+    ],
+    [
+      "The new design is useful.",
+      "Its usefulness is clear."
+    ]
+  ]
+];
+const VOCAB = [
+  [
+    "Week 2 — Environment & Cities",
+    [
+      [
+        "domesticated",
+        "Used to living with humans over many generations"
+      ],
+      [
+        "multiculturalism",
+        "The presence of different cultures in one place"
+      ],
+      [
+        "trace",
+        "A small sign that something existed or happened"
+      ],
+      [
+        "reflect",
+        "To show or represent something"
+      ],
+      [
+        "exchange",
+        "Giving something and receiving something in return"
+      ],
+      [
+        "architecture",
+        "The art and design of buildings"
+      ],
+      [
+        "combination",
+        "Two or more things joined or mixed together"
+      ],
+      [
+        "emphasize",
+        "To give special importance to something"
+      ],
+      [
+        "achievement",
+        "Something you succeed in doing"
+      ]
+    ]
+  ],
+  [
+    "Week 3 — Animal Communication",
+    [
+      [
+        "whistle",
+        "To make a high sound by blowing air"
+      ],
+      [
+        "scent",
+        "A smell"
+      ],
+      [
+        "groom",
+        "To clean or care for another animal"
+      ],
+      [
+        "bark",
+        "To make the short loud sound of a dog"
+      ],
+      [
+        "growl",
+        "To make a low, threatening sound"
+      ],
+      [
+        "hiss",
+        "To make a long, sharp sound like a snake"
+      ],
+      [
+        "purr",
+        "To make a soft, continuous sound, like a happy cat"
+      ],
+      [
+        "offspring",
+        "The young of an animal"
+      ],
+      [
+        "recognition",
+        "The ability to know someone or something seen before"
+      ],
+      [
+        "territory",
+        "An area that an animal considers its own"
+      ],
+      [
+        "distinguish",
+        "To see or notice a difference"
+      ],
+      [
+        "refer to",
+        "To mention or talk about something"
+      ],
+      [
+        "associate (with)",
+        "To connect one thing in your mind with another"
+      ],
+      [
+        "characteristic",
+        "A special feature or quality"
+      ],
+      [
+        "sight",
+        "The ability to see"
+      ],
+      [
+        "hearing",
+        "The ability to hear"
+      ],
+      [
+        "smell",
+        "The ability to notice smells"
+      ],
+      [
+        "taste",
+        "The ability to know flavors"
+      ],
+      [
+        "touch",
+        "The ability to feel things with your skin"
+      ]
+    ]
+  ],
+  [
+    "Week 4 — Environment & Communication",
+    [
+      [
+        "observational",
+        "Related to watching and noticing things carefully"
+      ],
+      [
+        "defensive",
+        "Protecting yourself against criticism or danger"
+      ],
+      [
+        "humanitarian",
+        "Concerned with helping people in need"
+      ],
+      [
+        "convincing",
+        "Making someone believe or agree with something"
+      ],
+      [
+        "uncertain",
+        "Not sure; not known or clear"
+      ],
+      [
+        "temporarily",
+        "For a short time, not forever"
+      ],
+      [
+        "justification",
+        "A good reason that explains a decision or action"
+      ],
+      [
+        "survival",
+        "Staying alive, especially in difficult conditions"
+      ],
+      [
+        "habit",
+        "Something you do regularly"
+      ],
+      [
+        "communicating",
+        "Sharing information or ideas with others"
+      ],
+      [
+        "specifically",
+        "In a particular or exact way"
+      ],
+      [
+        "visualization",
+        "Making an image or picture of information in your mind"
+      ],
+      [
+        "respondent / respondents",
+        "A person who answers a survey or question"
+      ],
+      [
+        "recognize",
+        "To know someone or something you have seen before"
+      ],
+      [
+        "specific",
+        "Clear and exact; about one particular thing"
+      ],
+      [
+        "communicate",
+        "To share information or ideas"
+      ],
+      [
+        "observe",
+        "To watch or notice carefully"
+      ],
+      [
+        "justify",
+        "To give a good reason for something"
+      ]
+    ]
+  ],
+  [
+    "Week 5 — Technology",
+    [
+      [
+        "jerky",
+        "Moving with sudden, quick movements"
+      ],
+      [
+        "remote",
+        "Far away; available from a distance"
+      ],
+      [
+        "delay",
+        "Something happening later than expected"
+      ],
+      [
+        "drawback",
+        "A disadvantage"
+      ],
+      [
+        "efficient",
+        "Working well without wasting time or resources"
+      ],
+      [
+        "speed",
+        "How fast something moves or happens"
+      ],
+      [
+        "improve",
+        "To become better or make something better"
+      ],
+      [
+        "data",
+        "Information, often collected for analysis"
+      ],
+      [
+        "virtual reality",
+        "A computer-created world that seems real"
+      ],
+      [
+        "effect",
+        "A change caused by an action or event"
+      ],
+      [
+        "application",
+        "A computer program or piece of software"
+      ],
+      [
+        "launch",
+        "To start or introduce something"
+      ],
+      [
+        "challenge",
+        "A difficult task or problem"
+      ]
+    ]
+  ],
+  [
+    "Week 7 — Social Media",
+    [
+      [
+        "impress",
+        "To make someone admire or respect you"
+      ],
+      [
+        "hardly",
+        "Almost not; very little"
+      ],
+      [
+        "tendency",
+        "A usual way of behaving or a habit"
+      ],
+      [
+        "frustrated",
+        "Upset because something is not going as you want"
+      ],
+      [
+        "trendsetter",
+        "Someone who starts or finds new trends first"
+      ],
+      [
+        "observer",
+        "Someone who watches other people's posts but rarely shares"
+      ],
+      [
+        "narcissist",
+        "Someone who cares too much about their own image or importance"
+      ],
+      [
+        "intruder",
+        "In the text, a user who posts hurtful comments on others' posts"
+      ]
+    ]
+  ],
+  [
+    "Week 7 — Reading Skills: Writer's Tone",
+    [
+      [
+        "objective",
+        "Based on facts, not personal feelings"
+      ],
+      [
+        "subjective",
+        "Based on personal opinions or feelings"
+      ],
+      [
+        "optimistic",
+        "Hopeful; expecting good things"
+      ],
+      [
+        "pessimistic",
+        "Expecting bad things"
+      ],
+      [
+        "ironic",
+        "Saying the opposite of what you really mean"
+      ],
+      [
+        "humorous",
+        "Funny or meant to make people laugh"
+      ],
+      [
+        "critical",
+        "Pointing out problems or saying what is wrong"
+      ],
+      [
+        "sarcastic",
+        "Using words to mock someone or show annoyance"
+      ]
+    ]
+  ],
+  [
+    "Week 9 — Stories",
+    [
+      [
+        "charge",
+        "To ask someone to pay money"
+      ],
+      [
+        "fearless",
+        "Not afraid; brave"
+      ],
+      [
+        "boast",
+        "To talk too proudly about yourself or your achievements"
+      ]
+    ]
+  ],
+  [
+    "Week 10 — Café Design & Feelings",
+    [
+      [
+        "cozy",
+        "Warm and comfortable"
+      ],
+      [
+        "vibrant",
+        "Lively; full of energy"
+      ],
+      [
+        "spacious",
+        "With lots of room"
+      ],
+      [
+        "cluttered",
+        "Full of too many things; untidy"
+      ],
+      [
+        "relaxed",
+        "Calm; not worried"
+      ],
+      [
+        "comfortable",
+        "Feeling good and at ease"
+      ],
+      [
+        "energized",
+        "Full of energy"
+      ],
+      [
+        "inspired",
+        "Feeling ready to do something creative"
+      ],
+      [
+        "overwhelmed",
+        "Feeling that there is too much to deal with"
+      ]
+    ]
+  ],
+  [
+    "Week 11 — Art, Design & Psychology",
+    [
+      [
+        "reveal",
+        "To show something hidden or not known before"
+      ],
+      [
+        "address",
+        "To deal with a problem"
+      ],
+      [
+        "restore",
+        "To bring something back to its earlier condition"
+      ],
+      [
+        "relieve",
+        "To reduce pain, stress or difficulty"
+      ],
+      [
+        "reinforce",
+        "To make something stronger"
+      ],
+      [
+        "provide",
+        "To give someone what they need"
+      ],
+      [
+        "encourage",
+        "To give someone support to do something"
+      ],
+      [
+        "perceive",
+        "To see, notice or understand something"
+      ],
+      [
+        "self-esteem",
+        "Respect for yourself; how you value yourself"
+      ],
+      [
+        "peculiar",
+        "Strange or unusual"
+      ]
+    ]
+  ],
+  [
+    "Week 11 — Word Formation: Prefixes & Suffixes",
+    [
+      [
+        "-ful",
+        "Full of; having a quality (helpful, careful, fearful)"
+      ],
+      [
+        "-less",
+        "Without (helpless, careless, fearless)"
+      ],
+      [
+        "-able / -ible",
+        "Can be done (foldable, breakable, edible, accessible)"
+      ],
+      [
+        "un- / in- / im- / il- / ir-",
+        "Not (unhappy, incredible, impossible, illegal, irresponsible)"
+      ],
+      [
+        "dis-",
+        "Not or opposite (disagree, disappear)"
+      ],
+      [
+        "re-",
+        "Again (replay, reread)"
+      ],
+      [
+        "pre-",
+        "Before (prewar)"
+      ],
+      [
+        "anti- / counter-",
+        "Against (anti-racist, counterargument)"
+      ],
+      [
+        "de-",
+        "Remove or reverse (deforestation)"
+      ],
+      [
+        "en-",
+        "Make or put into a state (enlarge, enrich, endanger)"
+      ],
+      [
+        "-er / -or / -man / -ist / -ian",
+        "A person who does something (teacher, conductor, fireman, physicist)"
+      ],
+      [
+        "inter-",
+        "Between (international, intercity)"
+      ],
+      [
+        "mal-",
+        "Bad or wrong (malnutrition)"
+      ],
+      [
+        "mid-",
+        "In the middle (midterm, midnight)"
+      ],
+      [
+        "mis-",
+        "In the wrong way (misread, misunderstand)"
+      ],
+      [
+        "multi- / poly-",
+        "Many (multiple, polytechnic)"
+      ],
+      [
+        "over-",
+        "Too much (oversleep, overweight)"
+      ],
+      [
+        "sub-",
+        "Under (submarine, subway)"
+      ],
+      [
+        "co- / col- / com- / con-",
+        "Together (cooperate, co-worker, coexist)"
+      ]
+    ]
+  ],
+  [
+    "Week 11 — Word Formation: Practice Words",
+    [
+      [
+        "coexist",
+        "To exist together"
+      ],
+      [
+        "accessible",
+        "Can be reached or used"
+      ],
+      [
+        "disappear",
+        "To stop being seen"
+      ],
+      [
+        "international",
+        "Between countries"
+      ],
+      [
+        "replay",
+        "To play again"
+      ],
+      [
+        "careless",
+        "Not careful"
+      ],
+      [
+        "misunderstand",
+        "To understand in the wrong way"
+      ],
+      [
+        "unforgettable",
+        "Impossible to forget; easy to remember"
+      ],
+      [
+        "illegal",
+        "Not allowed by law"
+      ],
+      [
+        "endanger",
+        "To put in danger"
+      ]
+    ]
+  ],
+  [
+    "Week 11 — Word Formation: Noun Forms",
+    [
+      [
+        "improve → improvement",
+        "Make better → a change for the better"
+      ],
+      [
+        "develop → development",
+        "Grow or improve → growth or improvement"
+      ],
+      [
+        "create → creation",
+        "Make something → the act of making or something made"
+      ],
+      [
+        "different → difference",
+        "Not the same → a way things are not the same"
+      ],
+      [
+        "perform → performance",
+        "Do something → how well you do it"
+      ],
+      [
+        "useful → usefulness",
+        "Helpful → how helpful something is"
+      ],
+      [
+        "happy → happiness",
+        "Feeling good → the feeling of being happy"
+      ],
+      [
+        "responsible → responsibility",
+        "Having a duty → a duty"
+      ],
+      [
+        "sustainable → sustainability",
+        "Can continue over time → ability to continue"
+      ],
+      [
+        "enter → entrance / entry",
+        "Go in → the act of going in or a way in"
+      ],
+      [
+        "decide → decision",
+        "Choose → a choice"
+      ],
+      [
+        "expensive → expense",
+        "Costs a lot → a cost"
+      ],
+      [
+        "annoy → annoyance",
+        "Make someone upset → a feeling of being annoyed"
+      ],
+      [
+        "difficult → difficulty",
+        "Hard → a problem"
+      ],
+      [
+        "answer → answer",
+        "Reply → a reply"
+      ],
+      [
+        "discuss → discussion",
+        "Talk about → a conversation about a topic"
+      ],
+      [
+        "agree → agreement",
+        "Have the same opinion → a shared decision or opinion"
+      ],
+      [
+        "tired → tiredness",
+        "Needing rest → the feeling of being tired"
+      ],
+      [
+        "serious → seriousness",
+        "Important or worrying → how serious something is"
+      ],
+      [
+        "valuable → value",
+        "Important or worth money → importance or worth"
+      ],
+      [
+        "educate → education",
+        "Teach → learning or teaching"
+      ],
+      [
+        "analyze → analysis",
+        "Study carefully → detailed study"
+      ],
+      [
+        "increase → increase",
+        "Become greater → a rise"
+      ],
+      [
+        "ignorant → ignorance",
+        "Not knowing → lack of knowledge"
+      ],
+      [
+        "cause → cause",
+        "Make something happen → the reason something happens"
+      ]
+    ]
+  ]
+];
+const SKILLS=[
+["Main idea","Skim the whole text. Choose the option that covers the main message, not just one detail."],
+["Supporting detail & scanning","Find the keyword in the question, then read the sentence around it."],
+["Meaning from context","Look for examples, contrasts or explanations near the unfamiliar word."],
+["Fact vs. opinion","A fact can be checked. An opinion expresses a personal view or judgment."],
+["Tone & purpose","Ask how the writer feels and why the text was written: to inform, persuade, describe or entertain."],
+["Compare & summarize","Look for similarities, differences and the main points. A good summary avoids unnecessary details."]
+];
+const G = [
+["Zero conditional","If a phone battery gets too hot, it usually ___.","loses power","will losing power","lost power","would lost power","The sentence describes a general result. Use the present simple in both parts."],
+["First conditional","If the students finish the report today, they ___ it tomorrow.","will present","presented","would presented","have present","This is a possible future result: if + present simple, will + base verb."],
+["Second conditional","If I ___ the manager of this café, I would add more outdoor seats.","were","am","will be","have been","This is an imagined situation. Use the past simple in the if-clause."],
+["Present perfect & past simple","The students ___ the new science museum last Friday.","visited","have visited","have been visiting","visit","Last Friday is a finished past time. Use the past simple: visited."],
+["Will","I think robots ___ more common in factories in the next ten years.","will become","will becoming","will to become","will became","A prediction with will needs the base verb become."],
+["Present & past passive","Every morning, the laboratory doors ___ at 8 a.m.","are opened","open them","were opening","is opened","The doors receive the action. Use are + opened for a repeated present action."],
+["Present & past passive","The old library ___ into a student center in 2021.","was turned","is turned","turned itself","were turning","2021 is a finished past time. The library received the action, so use was + V3."],
+["Modal passive","All visitors ___ about the safety rules before entering the factory.","must be informed","must inform them","must be inform","must informed","The visitors receive the information: must + be + informed."],
+["Past simple & continuous","We ___ a presentation when the projector suddenly stopped working.","were watching","will watch","are watching","have watched","The presentation was in progress when another event happened: were + watching."],
+["Reported speech","'I prefer quiet cafés,' Mina said. Mina said that she ___ quiet cafés.","preferred","prefer","will preferred","preferring","With a past reporting verb, the present simple often changes to the past simple."],
+["Reported speech","The designer ___ us that the chairs were made of recycled plastic.","told","said","spoke","said to that","Use told + person. Said can introduce a clause, but not a person directly."],
+["Present perfect","We ___ three prototypes so far, and all three are ready to use.","have completed","have been complete","completed yesterday","are completing","The completed number and so far emphasize the result: have + completed."],
+["Present perfect continuous","The team is still working on the bridge. They ___ it for six months.","have been building","has been building","have building","are build","An ongoing activity from the past to now: have + been + building."],
+["Present perfect continuous","My hands are dirty because I ___ the bicycle.","have been repairing","have been repair","has been repairing","am repaired","A recent activity explains a present result. Use have been + repairing."],
+["Second conditional","If we had a 3D printer, we would make our own models. What does this sentence tell us?","We do not have a 3D printer now.","We use a 3D printer every day.","We have already printed our models.","We will definitely buy a 3D printer tomorrow.","The speaker is imagining a different situation now. The second conditional expresses a hypothetical situation."]
+];
+const V = [
+["Sensory adjectives","The new seats feel ___ even after a long study session.","comfortable","comfortably","comfort","comforted","Feel is a sense verb here. The adjective comfortable describes the seats."],
+["Vocabulary in context","The new machine uses less energy but does the same amount of work. It is more ___.","efficient","uncertain","remote","cluttered","Efficient means working well without wasting time, energy or resources."],
+["Hard vs. hardly","There was so much noise that I could ___ hear the speaker.","hardly","hard","harder","hardest","Hardly means almost not. I could almost not hear the speaker."],
+["Word formation","The new park led to a major ___ in the area.","improvement","improve","improvingly","improved","After a major, we need a noun: improvement."],
+["Word formation","The sign is clear and ___ to people with different needs.","accessible","access","accessibly","accessibility","After is and clear and, we need an adjective: accessible."],
+["Vocabulary in context","The museum plans to ___ the old painting so it looks as it did years ago.","restore","reveal","perceive","remove","Restore means bring something back to its earlier condition."],
+["Vocabulary in context","Engineers added steel bars to ___ the concrete structure.","reinforce","relieve","reflect","exchange","Reinforce means make something stronger."],
+["Vocabulary in context","The café charged us 100 lira for two drinks. What does charged mean here?","asked us to pay","returned our money","gave us something for free","invited us to a meeting","Charge means to ask someone to pay a price for a service or product."]
+];
+const TEXTS = [
+{title:"A small change for a greener journey",theme:"Environment",paras:[
+"Last spring, a group of university students noticed that many people drove even when they lived close to campus. They asked 120 students about their travel habits. Most said that walking or cycling was difficult because the streets were busy. A major drawback of cycling was the lack of safe places to leave bicycles.",
+"The group suggested two simple changes: adding bicycle parking and creating a clear map of safe routes. The university decided to test both ideas for three months. During the first month, only a few students used the new parking area. By the end of the test, however, the number had grown to almost 50 students a day.",
+"The group believes that a greener campus does not always require expensive technology. If people have safe and convenient options, they are more likely to change their habits. The next step will be to ask students what other improvements they need. The team is hopeful, but it wants to collect more information before making bigger decisions."
+],qs:[
+["Main idea","What is the main idea of the text?","Small practical changes can encourage greener travel.","All students should be required to cycle.","Technology is the only way to improve transport.","The university has stopped students from driving.","The whole text shows how two small changes helped students choose bicycles."],
+["Supporting detail & scanning","The university tested the two ideas for only one month.","False","True","Paragraph 2 says the university tested both ideas for three months."],
+["Fact vs. opinion","Which statement is an opinion from the text?","A greener campus does not always need expensive technology.","The team asked 120 students about travel.","The test lasted three months.","About 50 students used the parking area daily at the end.","This statement expresses the group's belief. The others are checkable measurements or events."],
+["Meaning from context","In paragraph 1, what does drawback mean?","a disadvantage","an achievement","a possible improvement","a pleasant surprise","The lack of safe bicycle parking is a disadvantage of cycling."],
+["First conditional","Complete the prediction: If the university adds more bike parking next year, more students ___ their bicycles to campus.","will bring","would brought","are bring","brought","For a real future possibility, use if + present simple and will + base verb."]
+]},
+{title:"Good design, better breaks",theme:"Art, Design & Psychology",paras:[
+"When a student café opened near a university, it was popular at first. However, many customers did not stay long. The music was loud and the chairs were uncomfortable. The main area was cluttered with extra chairs and tables, and students found it hard to talk with their friends. The café owner, Elif, wanted to understand why.",
+"She asked a design team to observe customers for a week. The team found that students needed different spaces: some wanted to study quietly, while others came to meet friends. One designer suggested using softer lighting and adding a quiet corner. Another suggested colorful signs to help customers find their way.",
+"These changes were made the following month. The café removed some extra furniture, added chairs that supported people's backs, and played softer music. A customer said that she could finally enjoy a break without feeling tired. Elif was pleased, but she explained that the café would continue to listen to customers. Good design, she believes, should respond to real needs rather than simply look modern."
+],qs:[
+["Supporting detail & scanning","Some customers wanted a quiet place to study, while others came to meet friends.","True","False","Paragraph 2 explains that students needed different spaces for studying and meeting friends."],
+["Tone & purpose","Which words best describe the writer’s tone?","Calm and informative","Angry and critical","Humorous and playful","Fearful and worried","The writer explains a problem and its solutions in a clear, neutral way."],
+["Tone & purpose","What is the writer's main purpose?","To show how design can improve everyday experiences.","To teach readers a recipe for café food.","To criticize every modern café.","To advertise a specific expensive chair.","The text describes a real-world design problem and how changes helped solve it."],
+["Vocabulary in context","After the café removed some extra furniture, the seating area had more room. It became more ___.","spacious","cluttered","overwhelming","narrow","Spacious means having plenty of space or room."],
+["Reported speech","Which sentence reports the customer's words correctly? 'I can enjoy my break now.'","She said that she could enjoy her break then.","She told that she can enjoyed her break.","She said me she could enjoying her break.","She said that I could enjoy my break then.","With said that, the pronoun changes to she, can becomes could, and now becomes then."]
+]},
+{title:"From an idea to a useful product",theme:"Business, Entrepreneurship & Innovation",paras:[
+"Three engineering students have been developing a low-cost water sensor since October. The idea came from a problem they noticed at home: people sometimes forget to turn off the water when they leave a room. The students wanted to create a simple device that could warn users before too much water was wasted.",
+"At first, the device only worked in the laboratory. When the team tested it in a real kitchen, it sent messages at the wrong times. The students felt frustrated because the test did not go as planned. Instead of giving up, the students changed the design. They have already built two new versions, and they have been collecting feedback from five families for the past month.",
+"The team hopes to sell the product in the future, but there is still work to do. The device must be tested in different environments before it can be sold. One student explained that success was not just about having a creative idea. It was also about solving a real problem, listening to users, and making the product reliable."
+],qs:[
+["Compare & summarize","Which is the best summary of the text?","Students are improving an invention by testing it and listening to users.","Students have already sold a successful invention worldwide.","Families are using too much water on purpose.","A laboratory is the best place to sell water sensors.","The text follows the idea, early problems, improvements and future testing."],
+["Supporting detail & scanning","The sensor sent warnings at the right times when it was first tested in a real kitchen.","False","True","Paragraph 2 says it sent messages at the wrong times during the kitchen test."],
+["Meaning from context","In paragraph 2, frustrated most nearly means ___.","upset because something did not go as planned","excited about a new opportunity","relaxed after a long day","proud of an achievement","The device sent messages at the wrong times, so the students felt upset that their test did not work as planned."],
+["Present perfect continuous","What does 'have been collecting feedback for the past month' tell us?","They started collecting it in the past and the activity has continued recently.","They will start collecting it next month.","They collected it exactly once a month ago.","They have never collected feedback.","The present perfect continuous highlights an activity over a period leading up to now."],
+["Modal passive","Before the device is sold, it ___ in different environments.","must be tested","must test","must be testing","must tested","The device receives the action: must + be + V3."]
+]}
+];
+const M = [
+["Present perfect","A: Have you ever visited a science museum? B: No, I ___ one.","have never visited","never have visit","have never visit","did never visited","Never + present perfect describes no experience up to now: have never + past participle."],
+["Second conditional","If our campus ___ a larger garden, students would have more space to relax.","had","has","will have","has had","For an unreal or hypothetical situation: if + past simple, would + base verb."],
+["Modal passive","The damaged parts are unsafe. They ___ before the machine is used again.","must be replaced","must replace","must be replacing","must have replace","The damaged parts receive the action. Use must + be + past participle to express necessity in the passive."],
+["First conditional","If we plant more trees on campus this year, the air ___ cleaner in the future.","will become","became","is becoming","would become","This is a real future possibility. Use if + present simple, followed by will + base verb."],
+["Present & past passive","The first version of this app ___ by two students last year.","was developed","is developing","developed itself","has developing","Last year is a finished past time; the first version receives the action."],
+["Past simple & continuous","While the technician ___ the computer, the power went out.","was repairing","repairs","has repairing","will repair","The repair was in progress when the power went out."],
+["Reported speech","'We will improve the system,' the engineers said. They said that they ___ improve the system.","would","will to","had","did","With past reporting, will often changes to would."],
+["Word formation","Everyone has a ___ to keep shared spaces clean.","responsibility","responsible","responsibly","responsibilities are","After a, use a singular noun. Responsibility is the noun form."],
+["Vocabulary in context","The comfortable chair helped ___ the worker's back pain.","relieve","restore","reveal","reinforce","Relieve means make pain or stress less severe."],
+["Present perfect & past simple","A: I have been to Italy. B: Really? When ___ there? A: In 2024.","did you go","have you gone","do you go","were you go","Use present perfect for life experience, then past simple to ask about a specific finished time."],
+["Present perfect continuous","How long ___ on this project? — Since the beginning of November.","have you been working","you have been working","have you been work","are you work","Question form: Have/has + subject + been + verb-ing? Since introduces a starting point."],
+["Present perfect continuous","We started studying at 9 a.m. It is now 11 a.m., and we are still studying. We have been studying ___.","for two hours","since two hours","for 9 a.m.","ago two hours","For introduces a duration; since introduces the starting point."]
+];
+const EXTRA = [
+  [
+    "Vocabulary in context",
+    "The instructor emphasized the importance of safety before the workshop. What does emphasized mean?",
+    "gave special importance to",
+    "did not pay attention to",
+    "asked a question about",
+    "found a problem with",
+    "Emphasize means give special importance to something, or show that it is important."
+  ],
+  [
+    "Second conditional",
+    "I do not have enough room at home. If I ___ more space, I would buy a larger desk.",
+    "had",
+    "have",
+    "will have",
+    "had had",
+    "The speaker is imagining a different situation now, so use if + past simple, would + base verb."
+  ],
+  [
+    "Vocabulary in context",
+    "The two birds look very similar, but their different songs help us distinguish them. What does distinguish mean here?",
+    "tell them apart",
+    "give them food",
+    "teach them a new sound",
+    "protect them from danger",
+    "Distinguish means notice a difference between things. Tell them apart has the same meaning."
+  ],
+  [
+    "Present & past passive",
+    "The first bridge across the river ___ in 1998.",
+    "was built",
+    "built",
+    "is built",
+    "was build",
+    "The bridge received the action in 1998, a finished past time. Use was + built."
+  ],
+  [
+    "Modal passive",
+    "The equipment is fragile. It ___ from damage during transport.",
+    "must be protected",
+    "must protect",
+    "must be protect",
+    "must protected",
+    "The equipment receives the action. The modal passive form is must + be + V3."
+  ],
+  [
+    "Vocabulary in context",
+    "The team needed a good reason for choosing the more expensive material. They had to provide a ___.",
+    "justification",
+    "survival",
+    "habit",
+    "tendency",
+    "A justification is a good reason that explains a decision or action."
+  ],
+  [
+    "Reported speech",
+    "'I work in a design studio,' Leo said. Leo said that he ___ in a design studio at the time.",
+    "worked",
+    "work",
+    "will work",
+    "was work",
+    "Leo's words refer to a past situation. With said, work changes to worked and I changes to he."
+  ],
+  [
+    "Present perfect",
+    "The team ___ the posters yet. They are going to print them this afternoon.",
+    "hasn't printed",
+    "hasn't print",
+    "haven't printing",
+    "doesn't printed",
+    "Yet and the future plan show the action is incomplete up to now. Use has not + past participle."
+  ],
+  [
+    "Present perfect continuous",
+    "She started preparing her presentation two hours ago and is still working on it. She ___ it for two hours.",
+    "has been preparing",
+    "has preparing",
+    "was prepared",
+    "has been prepare",
+    "The activity started two hours ago and is continuing now. Use has + been + verb-ing and for with a duration."
+  ],
+  [
+    "Vocabulary in context",
+    "The company plans to launch its new app in March. What does launch mean here?",
+    "start making it available to users",
+    "stop people from using it",
+    "collect information about problems",
+    "make it more expensive",
+    "In the technology unit, launch means start or introduce something, such as a new app."
+  ],
+  [
+    "Word formation",
+    "The ___ of the new software took seven months.",
+    "development",
+    "develop",
+    "developed",
+    "develops",
+    "After the, a noun is needed here. Develop is a verb; development is its noun form."
+  ],
+  [
+    "Vocabulary in context",
+    "He often boasts about his high grades. What does boasts mean?",
+    "talks about them too proudly",
+    "asks his friends for help",
+    "tries to keep them secret",
+    "feels worried about them",
+    "Boast means talk too proudly about your achievements or abilities."
+  ]
+];
+const TOTAL=50, KEY='eng211-revision-v1';
+const sections=[{id:'home',label:'Overview'},{id:'review',label:'Quick review'},{id:'practice',label:'Practice'},{id:'reading',label:'Reading'},{id:'challenge',label:'Final challenge 1'},{id:'extra',label:'Final challenge 2'},{id:'report',label:'My report'}];
+const phases=[
+{page:'review',name:'Refresh your memory',time:10,detail:'Grammar, vocabulary and reading reminders (Weeks 2–13).',teacher:'Elicit one rule or example per selected topic. Focus on differences between forms, not long explanations.'},
+{page:'practice',name:'Practice in context',time:25,detail:'23 language questions with feedback.',teacher:'Students work individually. Encourage independent attempts before opening meaning-based hints. Ask students to note difficult items.'},
+{page:'discuss',name:'Check & discuss',time:5,detail:'Compare difficult answers with a partner.',teacher:'Pairs explain one difficult answer. Elicit a few responses and clarify common errors.'},
+{page:'break',name:'Take a break',time:15,detail:'Step away from the screen.',teacher:'Start the optional 15-minute countdown. Resume with reading strategies.'},
+{page:'reading',name:'Read & explore',time:25,detail:'Three short texts, 15 multiple-choice and True/False questions.',teacher:'Remind students to skim, scan and justify choices with evidence. Allow individual reading, then pair-check.'},
+{page:'challenge',name:'Final challenge',time:15,detail:'12 new questions. No hints until submission.',teacher:'Ask students to complete the challenge individually in silence. Results are not collected centrally.'},
+{page:'report',name:'My revision report',time:5,detail:'Identify strengths and next steps.',teacher:'Ask students to identify one topic to revise. Invite a few exit-ticket responses.'}
+];
+const SCOPE=[['2','Zero conditional; claims, main ideas & supporting details; cities / culture vocabulary'],['3','First conditional; sensory adjectives; skimming, tone and animal communication'],['4','Second conditional; vocabulary in context'],['5','Will for predictions; technology vocabulary; skimming and scanning'],['6','Present and past passive; describing inventions and objects'],['7','Modal passive; hard vs. hardly; fact vs. opinion; tone and purpose'],['8','Midterm — no new language focus'],['9','Past simple and past continuous; reading for detail; story vocabulary'],['10','Reported speech (said / told); preferences; café & design vocabulary'],['11','Word formation (prefixes and suffixes); vocabulary in context; design & psychology'],['12','Present perfect: life experiences, ever / never; past simple follow-up questions'],['13','Present perfect continuous; ongoing/recent activity; since / for; PP result vs. PPC activity']];
+const topicHints={
+"Zero conditional":"Does this describe a general result or one specific event in the future?",
+"First conditional":"Is this a real possibility in the future? Think about when the result could happen.",
+"Second conditional":"Is the speaker describing a real situation or imagining a different situation?",
+"Will":"Is the speaker talking about the past, a fact, or what they expect in the future?",
+"Present & past passive":"Who or what receives the action? Is the action usual or in a finished past time?",
+"Modal passive":"Who or what receives the action? Is the sentence about a rule, possibility or suggestion?",
+"Past simple & continuous":"Which action was already in progress when another event happened?",
+"Reported speech":"Who originally spoke, and who is reporting the information now? Think about the time and the person mentioned.",
+"Present perfect":"Does the sentence focus on a specific finished time, a life experience, or a completed result connected to now?",
+"Present perfect & past simple":"Is the speaker asking about experience in general, or the details of a particular past event?",
+"Present perfect continuous":"Did the activity start before now? Does the sentence emphasize duration, a starting point, or evidence you can see now?",
+"Sensory adjectives":"Which option describes how the object smells, tastes, feels, looks or sounds?",
+"Hard vs. hardly":"Is the sentence about making a great effort, or about something that almost does not happen?",
+"Word formation":"What meaning is needed here? Does the sentence describe an action, a quality or a thing/idea?",
+"Vocabulary in context":"Read the whole sentence. Which meaning fits the situation? Look for a clue, example or contrast."
+};
+let all=[], practice=[], readings=[], challenge=[], extra=[];
+function makeQ(raw,section,textIndex=null){
+ const id=section==='Extra challenge'?TOTAL+extra.length+1:all.length+1, [topic,prompt,right,...rest]=raw, why=rest.pop(), distractors=rest;
+ // Rotate the correct position deterministically, then vary distractor ordering.
+ const tf=(right==="True"||right==="False")&&distractors.length===1;
+ const rightPos=[3,2,3,0,2,3,0,3,0,0,2,2,1,3,0,2,1,3,0,1,2,0,0,1,2,2,0,1,1,2,1,1,2,0,3,0,1,3,2,3,3,2,0,1,1,3,3,1,1,0,2,0,3,1,1,3,0,2,3,1,2,0][id-1];
+ const ordered=[...distractors];if(id%3===0)ordered.reverse(); if(id%3===1)ordered.push(ordered.shift());
+ ordered.splice(rightPos,0,right);
+ const q={id,topic,prompt,options:tf?["True","False"]:ordered,correct:tf?(right==="True"?0:1):rightPos,why,section,textIndex,tf}; if(section!=='Extra challenge')all.push(q); return q;
+}
+G.forEach(x=>practice.push(makeQ(x,'Grammar')));
+V.forEach(x=>practice.push(makeQ(x,'Vocabulary')));
+TEXTS.forEach((t,i)=>{t.qs.forEach(x=>readings.push(makeQ(x,'Reading',i)))});
+M.forEach(x=>challenge.push(makeQ(x,'Challenge')));
+EXTRA.forEach(x=>extra.push(makeQ(x,'Extra challenge')));
+const readGroups=[practice,readings,challenge];
+const emptyState=()=>({contentVersion:7,answers:{},checked:{},submitted:false,extraSubmitted:false,positions:{practice:0,reading:0,challenge:0,extra:0},page:'home',plan:{},checklist:{},projection:false});
+let S=emptyState(),storageOkay=true;
+try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&old.answers&&old.checked){S={...S,...old,positions:{...S.positions,...old.positions},plan:{...old.plan},checklist:{...old.checklist}};if((old.contentVersion||1)<2){readings.filter(q=>q.tf).forEach(q=>{delete S.answers[q.id];delete S.checked[q.id]});S.plan.reading=false;S.plan.report=false;}if((old.contentVersion||1)<3){[15,41].forEach(id=>{delete S.answers[id];delete S.checked[id]});S.plan.practice=false;S.plan.challenge=false;S.plan.report=false;S.submitted=false;}if((old.contentVersion||1)<4){delete S.answers[16];delete S.checked[16];S.plan.practice=false;S.plan.report=false;}if((old.contentVersion||1)<5){[4,42].forEach(id=>{delete S.answers[id];delete S.checked[id]});S.plan.practice=false;S.plan.challenge=false;S.plan.report=false;S.submitted=false;delete S.checklist["Would "+"rather"];}if((old.contentVersion||1)<7){[51,53,56,60,62].forEach(id=>{delete S.answers[id];delete S.checked[id]});S.extraSubmitted=false;}S.contentVersion=7;}}catch(e){storageOkay=false}
+let page=['home','review','practice','reading','challenge','extra','report','discuss','break','teacher'].includes(S.page)?S.page:'home';
+let hint=false, passageOpen=true, retryList=[],retryAnswers={},retryChecked={},retryPos=0;
+let timerEnd=0,timerRemaining=0,timerPhase='',timerRunning=false;
+const $=id=>document.getElementById(id);
+let pendingConfirm=null,confirmReturnFocus=null;
+function askConfirm(title,message,acceptLabel,action,cancelLabel='Cancel'){
+  pendingConfirm=action;confirmReturnFocus=document.activeElement;
+  $('confirmTitle').textContent=title;$('confirmMessage').textContent=message;
+  $('confirmAccept').textContent=acceptLabel;$('confirmCancel').textContent=cancelLabel;
+  $('confirmPanel').hidden=false;$('app').inert=true;
+  $('confirmCancel').focus();
+}
+function closeConfirm(accepted){
+  if(!pendingConfirm)return;
+  const action=pendingConfirm,prev=confirmReturnFocus;
+  pendingConfirm=null;confirmReturnFocus=null;$('confirmPanel').hidden=true;$('app').inert=false;
+  if(prev&&prev.isConnected)prev.focus();
+  if(accepted)action();
+}
+document.addEventListener('keydown',e=>{
+  if(!pendingConfirm)return;
+  if(e.key==='Escape'){e.preventDefault();closeConfirm(false)}
+  if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('confirmCancel')?$('confirmAccept'):$('confirmCancel')).focus()}
+});
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function save(){try{S.page=page==='retry'?'report':page;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){storageOkay=false}}
+function checked(q){return q.section==='Challenge'?S.submitted:q.section==='Extra challenge'?S.extraSubmitted:!!S.checked[q.id]}
+function correct(q){return checked(q)&&S.answers[q.id]===q.correct}
+function stats(qs){return {total:qs.length,done:qs.filter(checked).length,right:qs.filter(correct).length,answered:qs.filter(q=>S.answers[q.id]!==undefined).length}}
+function progress(){return all.filter(checked).length}
+function perfect(qs){const t=stats(qs);return t.total>0&&t.done===t.total&&t.right===t.total}
+function celebrate(){
+ if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+ document.getElementById('celebration')?.remove();
+ const wrap=document.createElement('div');wrap.id='celebration';wrap.className='celebration';wrap.setAttribute('aria-hidden','true');
+ const colors=['#527d68','#b48b36','#243b53','#c46d50','#8eb3a1','#f4cd73'];
+ const pieces=window.innerWidth<480?36:60;
+ for(let i=0;i<pieces;i++){
+  const piece=document.createElement('i');piece.className='confetti-piece';
+  piece.style.left=(6+Math.random()*88)+'%';piece.style.background=colors[i%colors.length];
+  piece.style.setProperty('--duration',(1.35+Math.random()*.75)+'s');piece.style.setProperty('--delay',(Math.random()*.25)+'s');
+  piece.style.setProperty('--drift',((Math.random()-.5)*260)+'px');piece.style.setProperty('--spin',((Math.random()>.5?1:-1)*(420+Math.random()*600))+'deg');
+  wrap.appendChild(piece);
+ }
+ document.body.appendChild(wrap);setTimeout(()=>wrap.remove(),2700)
+}
+function btn(label,action,cls='secondary',disabled=false,extra=''){return '<button class="btn '+cls+'" data-action="'+action+'" '+(disabled?'disabled ':'')+extra+'>'+esc(label)+'</button>'}
+function goBtn(label,p,cls='secondary'){return '<button class="btn '+cls+'" data-go="'+p+'">'+esc(label)+'</button>'}
+function head(ey,title,description,extra=''){return '<div class="pagehead"><div><div class="eyebrow">'+ey+'</div><h2>'+title+'</h2><p class="muted">'+description+'</p></div>'+extra+'</div>'}
+function heading(t,sub=''){return '<div class="sectionhead"><div><h2>'+t+'</h2>'+ (sub?'<p class="muted">'+sub+'</p>':'')+'</div></div>'}
+function phaseStatus(p){if(p.page==='practice'){let s=stats(practice);return s.done+'/'+s.total+' checked'} if(p.page==='reading'){let s=stats(readings);return s.done+'/'+s.total+' checked'} if(p.page==='challenge')return S.submitted?'Submitted':stats(challenge).answered+'/12 answered';return S.plan[p.page]?'Done':'Not started'}
+function renderNav(){
+ $('nav').innerHTML=sections.map(s=>'<button data-go="'+s.id+'" class="'+(page===s.id?'active':'')+'" '+(page===s.id?'aria-current="page"':'')+'>'+s.label+'</button>').join('');
+ $('globalBar').style.width=progress()/TOTAL*100+'%';
+ $('globalBar').parentElement.setAttribute('aria-valuenow',progress());
+ $('teacherBtn').textContent=page==='teacher'?'Student view':'Teacher view'; $('teacherBtn').dataset.go=page==='teacher'?'home':'teacher';
+ document.body.classList.toggle('projection',!!S.projection);
+}
+function home(){
+ let next=phases.find(p=>p.page==='practice'?stats(practice).done<practice.length:p.page==='reading'?stats(readings).done<readings.length:p.page==='challenge'?!S.submitted:!S.plan[p.page]);
+ return '<section class="hero"><div><div class="eyebrow">Week 14 · Final revision</div><h1>Ready for<br>the final?</h1><p>Refresh key language, practice in context, and find out what to study next. Work through the revision at your own pace.</p><div class="controls">'+goBtn(progress()?'Continue revision':'Start revision',next?.page||'report','light')+goBtn('My revision report','report','secondary').replace('btn secondary','btn light')+'</div></div><div class="hero-side"><div class="hero-stat"><b>100</b><span>minutes, including break</span></div><div class="hero-stat"><b>50</b><span>classroom questions</span></div><div class="hero-stat"><b>'+progress()+'/50</b><span>questions checked</span></div></div></section>'+heading('Your revision plan','40 minutes of review and practice · 15-minute break · 45 minutes of reading and final practice')+'<div class="grid">'+phases.map(p=>'<button class="phase '+(p.page==='break'?'break':'')+'" data-go="'+p.page+'"><div class="meta"><span>'+p.time+' min</span><span class="badge '+(S.plan[p.page]?'pillgreen':'')+'">'+phaseStatus(p)+'</span></div><div><h3>'+p.name+'</h3><p class="muted small">'+p.detail+'</p></div><span class="linkline">Open section →</span></button>').join('')+'</div><div class="card" style="margin-top:18px"><div class="pagehead" style="margin:0"><div><h3>Final challenge 2 <span class="badge">Optional</span></h3><p class="muted small">6 grammar + 6 vocabulary questions · 15 minutes · Separate score</p></div>'+goBtn(S.extraSubmitted?'Review challenge 2':stats(extra).answered?'Continue challenge 2':'Start challenge 2','extra','green')+'</div></div><div class="notice small">This is a revision resource, not the official final exam. Your progress stays on this browser. You can revisit any section.</div><div class="controls" style="margin-top:16px">'+btn('Print / save as PDF','print')+btn('Reset my progress','reset-all','danger')+'</div>';
+}
+function review(){
+ return head('10 minutes','Refresh your memory','Choose a topic to review its form, meaning and examples.',btn(S.plan.review?'Reviewed ✓':'Mark review complete','complete-review','green'))+'<div class="controls" style="margin-bottom:13px">'+btn('Expand all','expand')+btn('Collapse all','collapse')+'</div><div class="rules">'+RULES.map(([name,use,points,examples])=>'<details class="rule"><summary>'+esc(name)+'<span>'+esc(use)+'</span></summary><div class="inner"><ul class="rule-points">'+points.map(([t,v])=>'<li><b>'+esc(t)+':</b> '+esc(v)+'</li>').join('')+'</ul><div class="rule-examples"><b class="small">'+(examples.length===1?'Example':'Examples')+'</b>'+examples.map(ex=>'<p>'+esc(ex)+'</p>').join('')+'</div></div></details>').join('')+'</div>'+heading('Vocabulary reminders','Open a week and connect each word to a familiar word or a simple meaning.')+'<div class="skillgrid">'+VOCAB.map(([t,words])=>'<details class="rule vocab-card"><summary>'+esc(t)+'</summary><div class="inner"><dl class="vocab-list">'+words.map(([w,m])=>'<div class="vocab-row"><dt>'+esc(w)+'</dt><dd>'+esc(m)+'</dd></div>').join('')+'</dl></div></details>').join('')+'</div>'+heading('Reading strategies','Use these before reading:')+'<div class="skillgrid">'+SKILLS.map(([t,tip])=>'<div class="card"><h3>'+esc(t)+'</h3><p>'+esc(tip)+'</p></div>').join('')+'</div><div class="notice"><b>Remember: result or activity?</b> <ul class="rule-points compact"><li><b>Present perfect:</b> “I have written three reports.” (the number completed)</li><li><b>Present perfect continuous:</b> “I have been writing reports all morning.” (the activity)</li><li>Some verbs, such as <em>know</em>, normally use the present perfect simple.</li></ul></div><div class="controls" style="margin-top:18px">'+goBtn('Continue to practice','practice','green')+'</div>';
+}
+function discuss(){return head('5 minutes','Check & discuss','Work with a partner sitting near you. Open one question that you found difficult.')+'<div class="card"><h3>Explain your choice</h3><div class="checklist"><p>1. Which grammar question was difficult? Explain the rule in your own words.</p><p>2. Choose a vocabulary item. Use it in a new sentence.</p><p>3. Compare a general result, a likely future result and an imagined situation. Give an example of each.</p><p>4. Choose one improvement for your university. Make a claim and give a convincing justification (a reason that supports your claim).</p></div></div><div class="controls" style="margin-top:18px">'+goBtn('Back to practice','practice')+btn('Complete discussion','complete-discuss','green')+goBtn('Take a break','break','secondary')+'</div>'}
+function getList(){return page==='practice'?practice:page==='reading'?readings:page==='challenge'?challenge:page==='extra'?extra:retryList}
+function getPos(){let list=getList();return Math.max(0,Math.min(list.length-1,page==='retry'?retryPos:(S.positions[page]||0)))}
+function questionTitle(){if(page==='practice')return ['25 minutes','Practice in context','Choose the best answer. If you need help, use a meaning-based hint. Check your answer for a short explanation.'];if(page==='reading')return ['25 minutes','Read & explore','Read each text. Choose the best answer or decide if a statement is True or False. Use evidence from the text.'];if(page==='challenge')return ['15 minutes','Final challenge 1 (exam mode)','Choose the best answer for each item. Feedback appears after you submit your answers.'];if(page==='extra')return ['Optional · 15 minutes','Final challenge 2 (exam mode)','6 grammar and 6 vocabulary questions for independent revision. Your result is separate from the 50-question classroom worksheet.'];return ['Self-study','Review my mistakes','Try again without changing your original revision score.']}
+function hintText(q){let skill=SKILLS.find(x=>x[0]===q.topic);return topicHints[q.topic]||skill?.[1]||'Look for clues in the sentence and think about what the speaker means.'}
+function quiz(){
+ const list=getList(),idx=getPos(), q=list[idx]; if(!q)return head('Review','No questions to retry','Complete questions first.')+goBtn('Go to report','report','green');
+ const isRetry=page==='retry',isChallenge=page==='challenge'||page==='extra',submitted=page==='extra'?S.extraSubmitted:S.submitted,locked=isRetry?!!retryChecked[q.id]:checked(q);
+ const answer=isRetry?retryAnswers[q.id]:S.answers[q.id];
+ const [ey,ttl,desc]=questionTitle(),st=isRetry?{done:Object.keys(retryChecked).length,answered:Object.keys(retryAnswers).length,right:list.filter(x=>retryChecked[x.id]&&retryAnswers[x.id]===x.correct).length}:stats(list);
+ let html=head(ey,ttl,desc,'<span class="badge '+(locked?'pillgreen':'')+'">'+(isChallenge&&!submitted?st.answered+' answered':st.done+' checked')+' / '+list.length+'</span>');
+ if(isChallenge){html+='<div class="controls" style="margin-bottom:12px">'+(submitted?btn('Reset challenge','reset-challenge','danger'):btn('Submit challenge','submit-challenge','green'))+(submitted?goBtn('View report','report'): '<span class="muted small">You can change answers before submitting.</span>')+'</div>'}
+ const passage=q.textIndex!==null?TEXTS[q.textIndex]:null;
+ html+='<div class="quizlayout '+(passage?'reading':'')+'">';
+ if(passage){html+='<details class="card passage" '+(passageOpen?'open':'')+'><summary>Reading text <span>· '+(q.textIndex+1)+' of '+TEXTS.length+'</span></summary><div class="eyebrow" style="color:var(--green)">'+esc(passage.theme)+'</div><h2>'+esc(passage.title)+'</h2>'+passage.paras.map(p=>'<p>'+esc(p)+'</p>').join('')+'</details>'}
+ html+='<section class="card qcard"><div class="qmeta"><span class="badge">'+esc(isChallenge&&!submitted?'Mixed practice':q.section==='Grammar'||q.section==='Vocabulary'?q.section+' · '+q.topic:q.topic)+'</span><span class="muted small">Question '+(idx+1)+' / '+list.length+'</span></div><div class="qtitle" id="questionPrompt">'+(q.tf?'<div class="small muted" style="font-weight:600;margin-bottom:6px">True or False?</div>':'')+esc(q.prompt)+'</div><div class="options" role="radiogroup" aria-labelledby="questionPrompt">';
+ q.options.forEach((o,i)=>{let cls=locked?(i===q.correct?'correct':i===answer?'wrong':''):i===answer?'selected':'';html+='<label class="option '+cls+'"><input type="radio" name="answer" value="'+i+'" '+(i===answer?'checked ':'')+(locked?'disabled':'')+'><span class="letter">'+(q.tf?'':String.fromCharCode(65+i)+'.')+'</span><span>'+esc(o)+'</span></label>'});
+ html+='</div>';
+ if(locked){const good=answer===q.correct;html+='<div class="feedback '+(good?'':'wrong')+'" role="status"><b>'+(good?'Correct!':answer===undefined?'Not answered.':'Not quite.')+'</b>'+(!good?'<p>Correct answer: '+esc(q.options[q.correct])+'</p>':'')+'<p>'+esc(q.why)+'</p></div>'}
+ else if(hint&&!isChallenge){html+='<div class="hintbox"><b>Think about the meaning:</b> '+esc(hintText(q))+'</div>'}
+ let doneNext=idx===list.length-1;
+ html+='<div class="qcontrols"><div class="controls">'+btn('← Previous','prev','secondary',idx===0)+(!isChallenge&&!locked?btn(hint?'Hide hint':'Hint','hint','secondary'):'')+'</div><div class="controls">'+(!isChallenge&&!locked?btn('Check answer','check','green',answer===undefined):'')+btn(doneNext?(isChallenge&&!submitted?'Submit':isRetry?'Finish retry':'Finish section'):'Next →',doneNext?'finish':'next',!isChallenge&&!locked?'secondary':'green')+'</div></div></section>';
+ html+='<aside class="side"><h3>Question navigator</h3><p class="muted">'+(isChallenge&&!submitted?'Blue = answered': 'Green = correct · Orange = review')+'</p><div class="dots">';
+ list.forEach((x,i)=>{let has=isRetry?retryAnswers[x.id]!==undefined:S.answers[x.id]!==undefined;let ch=isRetry?!!retryChecked[x.id]:checked(x);let co=isRetry?retryAnswers[x.id]===x.correct:correct(x);html+='<button class="dot '+(i===idx?'current ':'')+(ch?(co?'done':'wrong'):has?'pending':'')+'" data-jump="'+i+'" aria-label="Question '+(i+1)+(ch?(co?', correct':', needs review'):has?', answered':', unanswered')+'" '+(idx===i?'aria-current="step"':'')+'>'+(i+1)+'</button>'});
+ html+='</div><p class="status">'+(isChallenge&&!submitted?'Answers stay hidden until submission.':st.right+' correct out of '+st.done+' checked.')+'</p></aside></div>';
+ return html;
+}
+function fmt(sec){const s=Math.max(0,Math.ceil(sec));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function currentSeconds(){return timerRunning?Math.max(0,(timerEnd-Date.now())/1000):timerRemaining}
+function timerHTML(label,min){const sec=timerPhase===label?currentSeconds():min*60;return '<div class="card timerbox"><div class="eyebrow">'+esc(label)+'</div><div class="timer" id="countdown" data-timer-phase="'+esc(label)+'" aria-live="off">'+fmt(sec)+'</div><p id="timerMessage" class="muted">'+(sec<=0?'Time is up!':'Optional classroom timer')+'</p><div class="controls">'+btn(timerRunning&&timerPhase===label?'Pause':'Start','timer-toggle','green',false,'data-phase="'+esc(label)+'" data-min="'+min+'"')+btn('Reset timer','timer-reset','secondary',false,'data-phase="'+esc(label)+'" data-min="'+min+'"')+'</div></div>'}
+function breakPage(){return head('15 minutes','Take a break','Stretch, get some water, and give your eyes a rest.')+timerHTML('Break',15)+'<div class="controls" style="justify-content:center">'+btn('Break complete','complete-break','green')+goBtn('Continue to reading','reading')+'</div>'}
+function report(){
+ const s=stats(all),miss=all.filter(q=>checked(q)&&!correct(q)), unseen=all.filter(q=>!checked(q));
+ const topicOrder=[...new Set(all.map(x=>x.topic))], topics=topicOrder.map(t=>({t,...stats(all.filter(q=>q.topic===t))})).filter(x=>x.done>0).sort((a,b)=>(a.right/a.done)-(b.right/b.done));
+ const reviewTopics=topics.filter(x=>x.right<x.done).map(x=>x.t);
+ let html=head('My progress','My revision report','Use your results to plan your next study session. These are practice results, not exam grades.',btn('Print worksheet','print'));
+ html+='<div class="report-grid"><div class="card"><div class="eyebrow muted">Questions checked</div><div class="bigscore">'+s.done+'<span class="muted" style="font-size:1.4rem"> / '+TOTAL+'</span></div><div class="bar"><i style="width:'+s.done/TOTAL*100+'%"></i></div><p style="margin-top:12px"><b>'+s.right+'</b> correct · <b>'+miss.length+'</b> to review · <b>'+unseen.length+'</b> not checked</p><p class="muted small" style="margin-top:9px">Accuracy: '+(s.done?Math.round(s.right/s.done*100)+'% of checked questions':'Not available yet')+'</p>'+(perfect(all)?'<p class="pillgreen badge" style="margin-top:9px">Perfect score! 50 / 50</p>':'')+'<div class="controls" style="margin-top:16px">'+btn('Retry my mistakes ('+miss.length+')','retry','green',!miss.length)+goBtn('Keep practicing','home')+'</div></div><div class="card"><div class="eyebrow muted">By section</div>';
+ for(const [name,qs] of [['Grammar',practice.filter(q=>q.section==='Grammar')],['Vocabulary',practice.filter(q=>q.section==='Vocabulary')],['Reading',readings],['Final challenge',challenge]]){const a=stats(qs);html+='<div class="barrow"><div><b>'+name+'</b><span class="muted small">'+a.right+'/'+a.done+' correct · '+a.done+'/'+a.total+' checked</span></div><div class="bar"><i style="width:'+a.right/a.total*100+'%"></i></div></div>'}
+ html+='</div></div>'+heading('What to revise next')+'<div class="card">'+(!s.done?'<p>Start with the practice questions to see suggestions here.</p>':!reviewTopics.length?'<p>Great work! Keep going with any unfinished sections and revisit the topics before the final.</p>':'<p>Focus on the topics where you missed at least one question:</p><div class="checklist">'+reviewTopics.map(t=>'<label><input type="checkbox" data-checklist="'+esc(t)+'" '+(S.checklist[t]?'checked':'')+'><span>'+esc(t)+' <small>· '+topics.find(x=>x.t===t).right+'/'+topics.find(x=>x.t===t).done+' correct</small></span></label>').join('')+'</div>')+'<div class="controls" style="margin-top:15px">'+goBtn('Open quick review','review')+'</div></div>';
+ if(S.submitted){const a=stats(challenge);html+='<div class="notice"><b>Final challenge:</b> '+a.right+' / '+a.total+' correct ('+Math.round(a.right/a.total*100)+'%). '+(perfect(challenge)?'<span class="badge pillgreen">Perfect score!</span> ':'')+goBtn('Review answers','challenge','secondary')+'</div>'}
+ else html+='<div class="notice">Submit the final challenge to see its score and answer explanations.</div>';
+ const ex=stats(extra),exMiss=extra.filter(q=>checked(q)&&!correct(q));
+ html+='<div class="card" style="margin-top:18px"><h3>Final challenge 2 <span class="badge">Optional</span></h3><p style="margin-top:8px">'+(S.extraSubmitted?'<b>'+ex.right+' / '+ex.total+' correct ('+Math.round(ex.right/ex.total*100)+'%)</b> · '+exMiss.length+' to review'+(perfect(extra)?' <span class="badge pillgreen">Perfect score!</span>':''):ex.answered+' / '+ex.total+' answered. Submit to see your score.')+'</p><p class="muted small">Separate from your 50-question classroom result.</p><div class="controls" style="margin-top:12px">'+goBtn(S.extraSubmitted?'Review challenge 2':ex.answered?'Continue challenge 2':'Start challenge 2','extra','green')+(S.extraSubmitted&&exMiss.length?btn('Retry challenge 2 mistakes ('+exMiss.length+')','retry-extra'):'')+'</div></div>';
+ html+='<div class="controls" style="margin-top:20px">'+btn('Mark revision complete','complete-report','green')+btn('Reset all progress','reset-all','danger')+'</div>';
+ return html;
+}
+function teacher(){
+ const selected=phases.find(p=>p.name===timerPhase);
+ return head('Instructor','Classroom guide','A 100-minute plan for a large B1 class. Students open the same link on their phones and work independently.',btn(S.projection?'Switch to standard view':'Enlarge for projector','projection','green'))+'<div class="teachergrid"><div class="card"><h3>Lesson plan</h3>'+phases.map(p=>'<div class="teacherstep"><span class="badge">'+p.time+' min</span><div><h3>'+p.name+'</h3><p class="small">'+p.teacher+'</p><div class="controls">'+goBtn('Open',''+p.page)+btn('Set timer','teacher-timer','secondary',false,'data-phase="'+esc(p.name)+'" data-min="'+p.time+'"')+'</div></div></div>').join('')+'</div><div><div class="card"><h3>Before class</h3><p style="margin-top:8px">Share the GitHub Pages link via LMS or a QR code. Ask students to use the same browser for their whole session. No student information is requested or sent to a server by this worksheet.</p><div class="notice small">Progress is not synchronized between devices. The teacher view is for projection and guidance, not for monitoring student answers. The score is for self-study only.</div></div>'+timerHTML(selected?.name||'Classroom timer',selected?.time||10)+'<div class="card"><h3>Suggested feedback points</h3><div class="checklist"><p><b>Grammar:</b> zero vs first vs second conditional; V3 after be; said vs told; PP result vs PPC activity.</p><p><b>Vocabulary:</b> sensory adjectives, hard/hardly, suffixes and collocations.</p><p><b>Reading:</b> ask “Where in the text did you find your answer?” Distinguish facts and opinions.</p><p><b>Exit ticket:</b> one area to revise and one example of a target structure.</p></div></div></div></div>'+heading('Revision scope','Based on the Week 2–13 teaching slides. Week 8 was midterm.')+'<div class="card" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:10px;border-bottom:1px solid var(--line)">Week</th><th style="padding:10px;border-bottom:1px solid var(--line)">Revision focus</th></tr></thead><tbody>'+SCOPE.map(([w,t])=>'<tr><td style="padding:10px;border-bottom:1px solid var(--line)">'+esc(w)+'</td><td style="padding:10px;border-bottom:1px solid var(--line)">'+esc(t)+'</td></tr>').join('')+'</tbody></table><p class="muted small" style="margin-top:12px">Question plan: 15 grammar + 8 vocabulary + 15 reading (3 original texts) + 12 mixed challenge = 50 questions, including 3 True/False items in the reading section. Optional Final Challenge 2 adds 6 grammar and 6 vocabulary questions outside the 100-minute plan. The material is designed for B1 revision, not as a prediction of actual final questions.</p></div>';
+}
+function render(scroll=false){
+ renderNav();const pages={home,review,practice:quiz,reading:quiz,challenge:quiz,extra:quiz,retry:quiz,discuss,break:breakPage,report,teacher};
+ $('main').innerHTML=pages[page]();
+ if(!storageOkay)$('main').insertAdjacentHTML('beforeend','<div class="notice">This browser cannot save your progress. Keep this page open while working.</div>');
+ if(scroll){window.scrollTo({top:0,behavior:'instant'});$('main').focus({preventScroll:true})}
+ save();
+}
+function go(p){if(!['home','review','practice','reading','challenge','extra','report','discuss','break','teacher','retry'].includes(p))return;page=p;hint=false;passageOpen=true;render(true)}
+function setPos(i){const old=getList()[getPos()],next=getList()[i];if(next?.textIndex!==old?.textIndex)passageOpen=true;else if(next?.textIndex!==null&&window.innerWidth<=830)passageOpen=false;if(page==='retry')retryPos=i;else S.positions[page]=i;hint=false;render(true)}
+function markComplete(p){S.plan[p]=true;save()}
+function submitChallenge(){
+ const isExtra=page==='extra',list=isExtra?extra:challenge;
+ if(isExtra?S.extraSubmitted:S.submitted)return;
+ const n=stats(list).answered;
+ askConfirm('Submit final challenge '+(isExtra?'2':'1')+'?',n===list.length?'All '+list.length+' questions are answered. Submit to see your score and feedback.':'You answered '+n+' of '+list.length+' questions. '+(list.length-n)+' unanswered questions will be marked incorrect.','Submit answers',()=>{if(isExtra){S.extraSubmitted=true}else{S.submitted=true;S.plan.challenge=true}const full=perfect(list)||(!isExtra&&perfect(all));go('report');if(full)celebrate()},'Keep working')
+}
+function finishQuiz(){
+ if(page==='challenge'||page==='extra'){if(page==='extra'?S.extraSubmitted:S.submitted)go('report');else submitChallenge();return}
+ if(page==='retry'){go('report');return}
+ let l=getList();let incomplete=l.filter(q=>!checked(q));
+ const next=page==='practice'?'discuss':'challenge';
+ if(incomplete.length){askConfirm('Leave this section?',incomplete.length+' questions are not checked yet. You can return to them later.','Continue',()=>go(next),'Keep working');return}
+ markComplete(page);go(next)
+}
+function resetTimer(label,min){timerPhase=label;timerRemaining=min*60;timerRunning=false;timerEnd=0}
+function timerUpdate(){if(!timerRunning)return;const s=currentSeconds();const el=$('countdown');if(el&&el.dataset.timerPhase===timerPhase)el.textContent=fmt(s);if(s<=0){timerRunning=false;timerRemaining=0;if(el&&el.dataset.timerPhase===timerPhase)render()}}
+setInterval(timerUpdate,250);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;if(b.dataset.go){go(b.dataset.go);return}if(b.dataset.jump!==undefined){setPos(Number(b.dataset.jump));return}
+ const a=b.dataset.action;
+ if(a==='confirm-no'||a==='confirm-yes'){closeConfirm(a==='confirm-yes');return}
+ if(a==='print'){makePrint();window.print();return}
+ if(a==='expand'||a==='collapse'){document.querySelectorAll('.rule').forEach(d=>d.open=a==='expand');return}
+ if(a==='projection'){S.projection=!S.projection;render();return}
+ if(a==='complete-review'){markComplete('review');go('practice');return}
+ if(a==='complete-discuss'){markComplete('discuss');go('break');return}
+ if(a==='complete-break'){markComplete('break');go('reading');return}
+ if(a==='complete-report'){markComplete('report');go('home');return}
+ if(a==='reset-all'){askConfirm('Reset all progress?','This clears all revision answers and saved progress on this device.','Reset progress',()=>{S=emptyState();retryList=[];go('home')});return}
+ if(a==='reset-challenge'){const isExtra=page==='extra',list=isExtra?extra:challenge;askConfirm('Reset final challenge '+(isExtra?'2':'1')+'?','Only this challenge’s answers will be cleared. Your other work stays saved.','Reset challenge',()=>{list.forEach(q=>delete S.answers[q.id]);if(isExtra){S.extraSubmitted=false;S.positions.extra=0}else{S.submitted=false;S.plan.challenge=false;S.plan.report=false;S.positions.challenge=0}render(true)});return}
+ if(a==='retry'||a==='retry-extra'){retryList=(a==='retry-extra'?extra:all).filter(q=>checked(q)&&!correct(q));retryAnswers={};retryChecked={};retryPos=0;go('retry');return}
+ if(a==='submit-challenge'){submitChallenge();return}
+ if(a==='teacher-timer'){resetTimer(b.dataset.phase,Number(b.dataset.min));render();$('countdown')?.scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(a==='timer-toggle'||a==='timer-reset'){const label=b.dataset.phase,min=Number(b.dataset.min);if(a==='timer-reset'||timerPhase!==label||currentSeconds()<=0)resetTimer(label,min);if(a==='timer-toggle'){if(timerRunning){timerRemaining=currentSeconds();timerRunning=false}else{timerEnd=Date.now()+timerRemaining*1000;timerRunning=true}}render();return}
+ if(!['practice','reading','challenge','extra','retry'].includes(page))return;
+ const list=getList(),idx=getPos(),q=list[idx];
+ if(a==='prev')setPos(Math.max(0,idx-1));
+ if(a==='next')setPos(Math.min(list.length-1,idx+1));
+ if(a==='finish')finishQuiz();
+ if(a==='hint'){hint=!hint;render()}
+ if(a==='check'){if(page==='retry'&&retryAnswers[q.id]!==undefined){retryChecked[q.id]=true;render()}else if(page!=='challenge'&&page!=='extra'&&S.answers[q.id]!==undefined){const wasFull=perfect(all);S.checked[q.id]=true;if(stats(list).done===list.length)markComplete(page);render();if(!wasFull&&perfect(all))celebrate()}}
+});
+document.addEventListener('toggle',e=>{if(e.target.classList?.contains('passage'))passageOpen=e.target.open},true);
+document.addEventListener('change',e=>{
+ if(e.target.name==='answer'&&['practice','reading','challenge','extra','retry'].includes(page)){
+ const q=getList()[getPos()],v=Number(e.target.value);if(page==='retry'){if(!retryChecked[q.id])retryAnswers[q.id]=v}else if(!checked(q))S.answers[q.id]=v;
+ const options=document.querySelectorAll('.option');options.forEach((el,i)=>el.classList.toggle('selected',i===v));
+ const c=document.querySelector('[data-action="check"]');if(c)c.disabled=false;
+ if(page==='challenge'||page==='extra'){renderNav();const list=getList(),n=stats(list).answered;document.querySelector('.pagehead .badge').textContent=n+' answered / '+list.length;}
+ const dot=document.querySelector('[data-jump="'+getPos()+'"]');dot?.classList.add('pending');save()
+ }
+ if(e.target.dataset.checklist!==undefined){S.checklist[e.target.dataset.checklist]=e.target.checked;save()}
+});
+function makePrint(){
+ const block=(q)=>'<div class="print-q"><p><b>'+q.id+'.</b> '+(q.tf?'True or False? ':'')+esc(q.prompt)+'</p><div class="print-opts">'+q.options.map((x,i)=>'<div>'+String.fromCharCode(65+i)+'. '+esc(x)+'</div>').join('')+'</div></div>';
+ $('printSheet').innerHTML='<h1>ENG 211 – Final Revision Worksheet</h1><p>Academic English III · Week 14 · CEFR B1 · 50 classroom questions + 12 optional questions</p><p>Choose the best answer or decide True/False. This is a practice worksheet, not the official exam.</p><h2>Part A · Language in context</h2>'+practice.map(block).join('')+'<h2>Part B · Reading</h2>'+TEXTS.map((t,i)=>'<div class="print-text"><h3>'+esc(t.title)+'</h3>'+t.paras.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>'+readings.filter(q=>q.textIndex===i).map(block).join('')).join('')+'<h2>Part C · Final challenge 1</h2>'+challenge.map(block).join('')+'<h2>Optional · Final challenge 2</h2><p>12 additional questions for self-study.</p>'+extra.map(block).join('');}
+makePrint();render();
+</script>
+</body>
+</html>
